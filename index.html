@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; object-src 'self'; base-uri 'none'; form-action 'none';">
   <meta name="color-scheme" content="light dark">
   <title>DSA C++ Question Tracker</title>
   <style>
@@ -104,6 +104,27 @@
       font-family: var(--font-mono);
       color: var(--done);
       font-size: 0.95rem;
+    }
+
+    .progress-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-total strong {
+      font-family: var(--font-mono);
+      color: var(--ink);
+    }
+
+    .filter-summary {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--muted);
     }
 
     .progress-track {
@@ -213,6 +234,56 @@
     .reset-btn:hover {
       color: var(--ink);
       border-color: var(--ink);
+    }
+
+    .pdf-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .pdf-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pdf-link-btn {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .pdf-link-btn.secondary {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .pdf-link-btn:hover {
+      opacity: 0.92;
+    }
+
+    .pdf-embed-wrap {
+      padding: 12px 16px 16px;
+      background: var(--surface);
+    }
+
+    .pdf-frame {
+      width: 100%;
+      height: 640px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-subtle);
     }
 
     .modules {
@@ -475,9 +546,13 @@
     <header class="topbar">
       <div class="title-block">
         <h1>DSA C++ Question Checklist</h1>
-        <p>Track solved questions across every module in this repository.</p>
+        <p id="repo-summary">Track solved questions across every module in this repository.</p>
       </div>
       <div class="progress-card" aria-live="polite">
+        <div class="progress-total">
+          <span>Total Questions</span>
+          <strong id="total-questions">0</strong>
+        </div>
         <div class="progress-meta">
           <span>Completed</span>
           <strong id="progress-text">0 / 0</strong>
@@ -504,10 +579,33 @@
           <button type="button" class="reset-btn" id="toggle-collapse-btn">Collapse all</button>
           <button type="button" class="reset-btn" id="untick-all-btn">Untick all</button>
           <button type="button" class="reset-btn" id="tick-all-btn">Tick existing</button>
+          <a class="pdf-link-btn" href="dsa_patterns_650.pdf" target="_blank" rel="noopener noreferrer">Open 650-Q PDF</a>
+          <a class="pdf-link-btn secondary" href="dsa_patterns_650.html">650-Q Interactive HTML</a>
         </div>
       </div>
       <div class="module-pills" id="module-pills" role="group" aria-label="Filter by module"></div>
+      <div class="filter-summary" id="filter-summary"></div>
     </section>
+
+    <details class="module-section pdf-card">
+      <summary class="module-header">
+        <div class="module-title-wrap">
+          <svg viewBox="0 0 16 16" aria-hidden="true" class="chevron"><path d="M6 3.5 L10.5 8 L6 12.5"></path></svg>
+          <h2 class="module-title">DSA Pattern Roadmap Sheet (650 Questions PDF — 13 Patterns x 50 Each)</h2>
+        </div>
+        <span class="module-count">Click to preview / expand</span>
+      </summary>
+      <div class="pdf-embed-wrap">
+        <div class="pdf-actions" style="margin-bottom: 10px;">
+          <a class="pdf-link-btn" href="dsa_patterns_650.pdf" target="_blank" rel="noopener noreferrer">Open in New Tab</a>
+          <a class="pdf-link-btn secondary" href="dsa_patterns_650.pdf" download="dsa_patterns_650.pdf">Download PDF</a>
+          <a class="pdf-link-btn secondary" href="dsa_patterns_650.html">Open Interactive HTML Sheet</a>
+        </div>
+        <object class="pdf-frame" data="dsa_patterns_650.pdf" type="application/pdf">
+          <p class="question-desc">Inline PDF preview is not available in this browser view. Use <a href="dsa_patterns_650.pdf" target="_blank" rel="noopener noreferrer">Open in New Tab</a> or <a href="dsa_patterns_650.pdf" download="dsa_patterns_650.pdf">Download PDF</a>.</p>
+        </object>
+      </div>
+    </details>
 
     <main class="modules" id="modules-container"></main>
   </div>
@@ -686,7 +784,9 @@
             { path: "leetcode/arrays/lc_1470_shuffle_the_array.cpp", name: "LC 1470: Shuffle the Array", desc: "Interleave x and y halves in O(N).", done: true },
             { path: "leetcode/arrays/lc_1572_matrix_diagonal_sum.cpp", name: "LC 1572: Matrix Diagonal Sum", desc: "Primary and secondary diagonal sum handling odd center.", done: true },
             { path: "leetcode/arrays/lc_1991_find_the_middle_index_in_array.cpp", name: "LC 1991: Find the Middle Index", desc: "Earliest equilibrium index in O(N).", done: true },
-            { path: "leetcode/arrays/modifiedmerge.cpp", name: "LC 912: Hybrid Merge + Insertion Sort", desc: "Cache-friendly merge sort with insertion cutoff (threshold 32).", done: true }
+            { path: "leetcode/arrays/modifiedmerge.cpp", name: "LC 912: Hybrid Merge + Insertion Sort", desc: "Cache-friendly merge sort with insertion cutoff (threshold 32).", done: true },
+            { path: "leetcode/strings/lc_0345_reverse_vowels_of_a_string.cpp", name: "LC 345: Reverse Vowels of a String", desc: "Opposite two pointers swapping vowels in O(N).", done: true },
+            { path: "leetcode/strings/lc_0541_reverse_string_ii.cpp", name: "LC 541: Reverse String II", desc: "Block-wise 2k two-pointer reversal in O(N).", done: true }
           ]
         }
       ];
@@ -777,9 +877,20 @@
       const toggleCollapseBtn = document.getElementById("toggle-collapse-btn");
       const untickAllBtn = document.getElementById("untick-all-btn");
       const tickAllBtn = document.getElementById("tick-all-btn");
+      const repoSummary = document.getElementById("repo-summary");
+      const totalQuestionsEl = document.getElementById("total-questions");
+      const filterSummaryEl = document.getElementById("filter-summary");
       const progressText = document.getElementById("progress-text");
       const progressFill = document.getElementById("progress-fill");
       const statusButtons = Array.from(document.querySelectorAll("[data-status]"));
+
+      function getTotalQuestionCount() {
+        let total = 0;
+        for (const mod of MODULES) {
+          total += mod.items.length;
+        }
+        return total;
+      }
 
       function createChevronSvg() {
         const svgNS = "http://www.w3.org/2000/svg";
@@ -815,26 +926,28 @@
       }
 
       function updateOverallProgress() {
-        let total = 0;
+        const total = getTotalQuestionCount();
         let solved = 0;
         for (const mod of MODULES) {
           for (const item of mod.items) {
-            total++;
             if (checkedMap[item.path]) solved++;
           }
         }
         const pct = total === 0 ? 0 : Math.round((solved / total) * 100);
+        totalQuestionsEl.textContent = String(total);
+        repoSummary.textContent = "Track solved questions across " + MODULES.length + " modules (" + total + " total questions).";
         progressText.textContent = solved + " / " + total + " (" + pct + "%)";
         progressFill.style.width = pct + "%";
       }
 
       function renderModulePills() {
         modulePillsContainer.replaceChildren();
+        const total = getTotalQuestionCount();
 
         const allBtn = document.createElement("button");
         allBtn.type = "button";
         allBtn.className = "pill";
-        allBtn.textContent = "All Modules";
+        allBtn.textContent = "All Modules (" + total + ")";
         allBtn.setAttribute("aria-pressed", String(activeModule === "all"));
         allBtn.addEventListener("click", function () {
           activeModule = "all";
@@ -847,7 +960,7 @@
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "pill";
-          btn.textContent = mod.label;
+          btn.textContent = mod.label + " (" + mod.items.length + ")";
           btn.setAttribute("aria-pressed", String(activeModule === mod.id));
           btn.addEventListener("click", function () {
             activeModule = mod.id;
@@ -860,8 +973,10 @@
 
       function renderModules() {
         modulesContainer.replaceChildren();
+        const total = getTotalQuestionCount();
         const query = searchQuery.trim().toLowerCase();
         let visibleSections = 0;
+        let visibleItems = 0;
 
         for (const mod of MODULES) {
           if (activeModule !== "all" && activeModule !== mod.id) continue;
@@ -880,6 +995,7 @@
 
           if (filteredItems.length === 0) continue;
           visibleSections++;
+          visibleItems += filteredItems.length;
 
           const section = document.createElement("details");
           section.className = "module-section";
@@ -995,6 +1111,8 @@
           section.appendChild(ul);
           modulesContainer.appendChild(section);
         }
+
+        filterSummaryEl.textContent = "Showing " + visibleItems + " of " + total + " total questions";
 
         if (visibleSections === 0) {
           const empty = document.createElement("div");

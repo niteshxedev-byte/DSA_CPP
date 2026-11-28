@@ -131,23 +131,28 @@ dsa_cpp/
 │   └── comments_guide.txt             # Visual comments guide (// !, // ?, // *, // TODO, // NOTE)
 │
 ├── leetcode/
-│   └── arrays/
-│       ├── lc_0033_search_in_rotated_sorted_array.cpp
-│       ├── lc_0034_find_first_and_last_position_of_element_in_sorted_array.cpp
-│       ├── lc_0048_rotate_image.cpp
-│       ├── lc_0069_sqrtx.cpp
-│       ├── lc_0074_search_a_2d_matrix.cpp
-│       ├── lc_0088_merge_sorted_array.cpp
-│       ├── lc_0167_two_sum_ii_input_array_is_sorted.cpp
-│       ├── lc_0485_max_consecutive_ones.cpp
-│       ├── lc_0724_find_pivot_index.cpp
-│       ├── lc_0867_transpose_matrix.cpp
-│       ├── lc_1470_shuffle_the_array.cpp
-│       ├── lc_1572_matrix_diagonal_sum.cpp
-│       └── lc_1991_find_the_middle_index_in_array.cpp
+│   ├── arrays/
+│   │   ├── lc_0033_search_in_rotated_sorted_array.cpp
+│   │   ├── lc_0034_find_first_and_last_position_of_element_in_sorted_array.cpp
+│   │   ├── lc_0048_rotate_image.cpp
+│   │   ├── lc_0069_sqrtx.cpp
+│   │   ├── lc_0074_search_a_2d_matrix.cpp
+│   │   ├── lc_0088_merge_sorted_array.cpp
+│   │   ├── lc_0167_two_sum_ii_input_array_is_sorted.cpp
+│   │   ├── lc_0485_max_consecutive_ones.cpp
+│   │   ├── lc_0724_find_pivot_index.cpp
+│   │   ├── lc_0867_transpose_matrix.cpp
+│   │   ├── lc_1470_shuffle_the_array.cpp
+│   │   ├── lc_1572_matrix_diagonal_sum.cpp
+│   │   └── lc_1991_find_the_middle_index_in_array.cpp
+│   └── strings/
+│       ├── lc_0345_reverse_vowels_of_a_string.cpp
+│       └── lc_0541_reverse_string_ii.cpp
 │
 ├── .gitignore                         # Ignores executables (*.exe, *.out, build/)
-├── index.html                         # Interactive question checklist with tick marks & search
+├── dsa_patterns_650.html              # Interactive HTML tracker for all 650 pattern questions
+├── dsa_patterns_650.pdf               # 650-question DSA pattern roadmap (13 patterns x 50 each)
+├── index.html                         # Interactive question checklist with tick marks, search & PDF viewer
 └── README.md                          # Repository documentation & guide
 ```
 
@@ -254,6 +259,8 @@ Use this lookup table to quickly locate any file and understand what it covers:
 | **LeetCode** | `leetcode/arrays/lc_1470_shuffle_the_array.cpp` | LC 1470: Shuffle the Array ($O(N)$) |
 | **LeetCode** | `leetcode/arrays/lc_1572_matrix_diagonal_sum.cpp` | LC 1572: Matrix Diagonal Sum ($O(N)$) |
 | **LeetCode** | `leetcode/arrays/lc_1991_find_the_middle_index_in_array.cpp` | LC 1991: Find the Middle Index in Array ($O(N)$) |
+| **LeetCode** | `leetcode/strings/lc_0345_reverse_vowels_of_a_string.cpp` | LC 345: Reverse Vowels of a String ($O(N)$ Two Pointers) |
+| **LeetCode** | `leetcode/strings/lc_0541_reverse_string_ii.cpp` | LC 541: Reverse String II ($O(N)$ Block Two Pointers) |
 
 ---
 

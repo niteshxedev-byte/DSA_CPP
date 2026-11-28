@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none';">
+  <meta name="color-scheme" content="light dark">
+  <title>DSA 650 Pattern Roadmap</title>
+  <style>
+    :root {
+      --bg: #F1F5F9;
+      --surface: #FFFFFF;
+      --surface-subtle: #F8FAFC;
+      --border: #CBD5E1;
+      --ink: #0F172A;
+      --muted: #475569;
+      --accent: #1D4ED8;
+      --done: #059669;
+      --done-bg: #ECFDF5;
+      --easy: #047857;
+      --easy-bg: #ECFDF5;
+      --medium: #B45309;
+      --medium-bg: #FFFBEB;
+      --hard: #B91C1C;
+      --hard-bg: #FEF2F2;
+      --focus-ring: rgba(29, 78, 216, 0.35);
+      --radius: 10px;
+      --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0B1220;
+        --surface: #131C31;
+        --surface-subtle: #19233C;
+        --border: #263554;
+        --ink: #E2E8F0;
+        --muted: #94A3B8;
+        --accent: #60A5FA;
+        --done: #34D399;
+        --done-bg: rgba(16, 185, 129, 0.14);
+        --easy: #34D399;
+        --easy-bg: rgba(16, 185, 129, 0.14);
+        --medium: #FBBF24;
+        --medium-bg: rgba(245, 158, 11, 0.14);
+        --hard: #F87171;
+        --hard-bg: rgba(239, 68, 68, 0.15);
+        --focus-ring: rgba(96, 165, 250, 0.4);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .title-block p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent);
+    }
+
+    .nav-btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      min-width: 250px;
+    }
+
+    .progress-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-total strong {
+      font-family: var(--font-mono);
+      color: var(--ink);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 0.875rem;
+      margin-bottom: 8px;
+    }
+
+    .progress-meta strong {
+      font-family: var(--font-mono);
+      color: var(--done);
+      font-size: 0.95rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--done);
+      transition: width 240ms ease;
+    }
+
+    .controls {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-input {
+      flex: 1 1 260px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-subtle);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .search-input:focus {
+      outline: 2px solid var(--focus-ring);
+      border-color: var(--accent);
+    }
+
+    .filter-groups {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .pill:hover {
+      border-color: var(--accent);
+      color: var(--ink);
+    }
+
+    .pill[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .pill:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .action-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .action-btn:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .pattern-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-summary {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .patterns {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pattern-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .pattern-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--surface-subtle);
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      list-style: none;
+      user-select: none;
+    }
+
+    .pattern-header::-webkit-details-marker {
+      display: none;
+    }
+
+    .pattern-section:not([open]) .pattern-header {
+      border-bottom: none;
+    }
+
+    .pattern-header:focus-visible {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: -2px;
+    }
+
+    .pattern-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chevron {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: var(--muted);
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 160ms ease;
+      flex-shrink: 0;
+    }
+
+    .pattern-section[open] .chevron {
+      transform: rotate(90deg);
+    }
+
+    .pattern-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .pattern-count {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .cue-banner {
+      margin: 0;
+      padding: 9px 16px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .question-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .question-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .question-row:last-child {
+      border-bottom: none;
+    }
+
+    .question-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .tick-label {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 21px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .tick-input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .tick-box {
+      width: 21px;
+      height: 21px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-subtle);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+
+    .tick-svg {
+      width: 13px;
+      height: 13px;
+      fill: none;
+      stroke: #FFFFFF;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 22;
+      stroke-dashoffset: 22;
+      transition: stroke-dashoffset 200ms ease;
+    }
+
+    .tick-input:checked + .tick-box {
+      background: var(--done);
+      border-color: var(--done);
+    }
+
+    .tick-input:checked + .tick-box .tick-svg {
+      stroke-dashoffset: 0;
+    }
+
+    .tick-input:focus-visible + .tick-box {
+      outline: 2px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    .q-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 3px;
+      flex-shrink: 0;
+      width: 24px;
+    }
+
+    .question-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .question-name {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .question-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .diff-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .diff-badge.easy {
+      background: var(--easy-bg);
+      color: var(--easy);
+    }
+
+    .diff-badge.medium {
+      background: var(--medium-bg);
+      color: var(--medium);
+    }
+
+    .diff-badge.hard {
+      background: var(--hard-bg);
+      color: var(--hard);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    @media (max-width: 720px) {
+      .question-row {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="title-block">
+        <h1>DSA 650 Pattern Roadmap</h1>
+        <p id="summary-subtitle">13 core patterns with 50 curated questions each.</p>
+        <div class="nav-links">
+          <a class="nav-btn" href="index.html">Repo Checklist (index.html)</a>
+          <a class="nav-btn primary" href="dsa_patterns_650.pdf" target="_blank" rel="noopener noreferrer">Open PDF Version</a>
+          <a class="nav-btn" href="dsa_patterns_650.pdf" download="dsa_patterns_650.pdf">Download PDF</a>
+        </div>
+      </div>
+      <div class="progress-card" aria-live="polite">
+        <div class="progress-total">
+          <span>Total Questions</span>
+          <strong id="total-questions">0</strong>
+        </div>
+        <div class="progress-meta">
+          <span>Solved</span>
+          <strong id="progress-text">0 / 0</strong>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="Filter pattern questions">
+      <div class="control-row">
+        <input
+          type="search"
+          id="search-box"
+          class="search-input"
+          placeholder="Search 650 questions by title, LC number, or approach..."
+          aria-label="Search pattern questions"
+        >
+        <div class="filter-groups">
+          <div role="group" aria-label="Filter by difficulty" style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="pill" data-diff="all" aria-pressed="true">All Levels</button>
+            <button type="button" class="pill" data-diff="Easy" aria-pressed="false">Easy</button>
+            <button type="button" class="pill" data-diff="Medium" aria-pressed="false">Medium</button>
+            <button type="button" class="pill" data-diff="Hard" aria-pressed="false">Hard</button>
+          </div>
+          <div role="group" aria-label="Filter by status" style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="pill" data-status="all" aria-pressed="true">All</button>
+            <button type="button" class="pill" data-status="done" aria-pressed="false">Ticked</button>
+            <button type="button" class="pill" data-status="pending" aria-pressed="false">Pending</button>
+          </div>
+          <button type="button" class="action-btn" id="toggle-collapse-btn">Collapse all</button>
+          <button type="button" class="action-btn" id="untick-all-btn">Untick all</button>
+        </div>
+      </div>
+      <div class="pattern-pills" id="pattern-pills" role="group" aria-label="Filter by pattern"></div>
+      <div class="filter-summary" id="filter-summary"></div>
+    </section>
+
+    <main class="patterns" id="patterns-container"></main>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Standalone file tracker; localStorage stores only solved question IDs and collapsed pattern IDs.
+      const SOLVED_KEY = "dsa_patterns_650_solved_v1";
+      const COLLAPSE_KEY = "dsa_patterns_650_collapsed_v1";
+      const PATTERNS = [{"id": "01", "name": "Two Pointers", "cue": "Sorted arrays, pairs/triplets, palindromes, or in-place partitioning without extra space.", "questions": [["LC 125 — Valid Palindrome", "Easy", "Opposite pointers + alphanumeric check"], ["LC 167 — Two Sum II (Input Array Is Sorted)", "Medium", "Opposite pointers shrink sum window"], ["LC 283 — Move Zeroes", "Easy", "Same-direction write/read pointers"], ["LC 26 — Remove Duplicates from Sorted Array", "Easy", "Slow/fast unique element writer"], ["LC 27 — Remove Element", "Easy", "In-place filter pointer"], ["LC 80 — Remove Duplicates from Sorted Array II", "Medium", "Allow at most 2 duplicates"], ["LC 88 — Merge Sorted Array", "Easy", "Three-pointer backwards merge"], ["LC 344 — Reverse String", "Easy", "Opposite swap"], ["LC 345 — Reverse Vowels of a String", "Easy", "Opposite vowel-skip swap"], ["LC 977 — Squares of a Sorted Array", "Easy", "Compare ends, fill from back"], ["LC 15 — 3Sum", "Medium", "Fix i + sorted Two Pointers + skip dups"], ["LC 16 — 3Sum Closest", "Medium", "Track min absolute delta"], ["LC 18 — 4Sum", "Medium", "Nested loops + Two Pointers"], ["LC 11 — Container With Most Water", "Medium", "Move shorter wall inward"], ["LC 75 — Sort Colors (Dutch National Flag)", "Medium", "Low / mid / high 3-way partition"], ["LC 42 — Trapping Rain Water", "Hard", "Two pointers tracking leftMax & rightMax"], ["LC 680 — Valid Palindrome II", "Easy", "Allow at most 1 char deletion"], ["LC 557 — Reverse Words in a String III", "Easy", "Word boundary two pointers"], ["LC 151 — Reverse Words in a String", "Medium", "Reverse whole string then each word"], ["LC 189 — Rotate Array", "Medium", "Three reversals in O(1) space"], ["LC 905 — Sort Array By Parity", "Easy", "Partition even left, odd right"], ["LC 922 — Sort Array By Parity II", "Easy", "Even/odd index pointers"], ["LC 392 — Is Subsequence", "Easy", "Match s[i] across t[j]"], ["LC 524 — Longest Word in Dictionary through Deleting", "Medium", "Subsequence two-pointer check"], ["LC 844 — Backspace String Compare", "Easy", "Reverse traversal counting '#' skips"], ["LC 881 — Boats to Save People", "Medium", "Pair lightest with heaviest"], ["LC 1498 — Number of Subsequences That Satisfy Given Sum", "Medium", "Sort + two pointers + powers of 2"], ["LC 611 — Valid Triangle Number", "Medium", "Sort + count pairs with a+b > c"], ["LC 986 — Interval List Intersections", "Medium", "Advance interval ending earlier"], ["LC 1089 — Duplicate Zeros", "Easy", "Two-pass backwards placement"], ["LC 1768 — Merge Strings Alternately", "Easy", "Dual string cursors"], ["LC 2149 — Rearrange Array Elements by Sign", "Medium", "Positive/negative placement pointers"], ["LC 1679 — Max Number of K-Sum Pairs", "Medium", "Sort + opposite pointers"], ["LC 2460 — Apply Operations to an Array", "Easy", "Simulate + shift zeroes"], ["LC 2108 — Find First Palindromic String in Array", "Easy", "Opposite check per string"], ["LC 2000 — Reverse Prefix of Word", "Easy", "Find ch + reverse prefix"], ["LC 917 — Reverse Only Letters", "Easy", "Skip non-alpha from both ends"], ["LC 541 — Reverse String II", "Easy", "Block-wise 2k reversal"], ["LC 633 — Sum of Square Numbers", "Medium", "Two pointers on [0, sqrt(c)]"], ["LC 821 — Shortest Distance to a Character", "Easy", "Left-to-right & right-to-left pass"], ["LC 1877 — Minimize Maximum Pair Sum in Array", "Medium", "Sort + pair min with max"], ["LC 455 — Assign Cookies", "Easy", "Greedy sort + two pointers"], ["LC 1099 — Two Sum Less Than K", "Easy", "Sort + opposite pointers"], ["LC 259 — 3Sum Smaller", "Medium", "Count (right - left) valid pairs"], ["LC 408 — Valid Word Abbreviation", "Easy", "Simultaneous string & digit pointer"], ["LC 1570 — Dot Product of Two Sparse Vectors", "Medium", "Two pointers over (index, val) pairs"], ["LC 581 — Shortest Unsorted Continuous Subarray", "Medium", "Find left/right out-of-order bounds"], ["Pair with Given Difference in Sorted Array", "Easy", "Same-direction two pointers (i, j)"], ["Partition Array Around a Pivot (Quickselect/Hoare)", "Medium", "Dual inward partition pointers"], ["Intersection of Two Sorted Arrays", "Easy", "Merge-style dual scan skipping duplicates"]]}, {"id": "02", "name": "Prefix Sum & Hashing", "cue": "Subarray sum = K, range sum queries, frequency counts, anagrams, or O(1) complement lookups.", "questions": [["LC 1 — Two Sum", "Easy", "HashMap storing val -> index"], ["LC 217 — Contains Duplicate", "Easy", "HashSet membership check"], ["LC 242 — Valid Anagram", "Easy", "Frequency array of size 26"], ["LC 49 — Group Anagrams", "Medium", "Canonical frequency/sorted key -> list"], ["LC 347 — Top K Frequent Elements", "Medium", "Frequency map + bucket sort"], ["LC 128 — Longest Consecutive Sequence", "Medium", "HashSet + start only at num-1 missing"], ["LC 1480 — Running Sum of 1D Array", "Easy", "In-place cumulative prefix sum"], ["LC 724 — Find Pivot Index", "Easy", "leftSum == total - leftSum - nums[i]"], ["LC 1991 — Find the Middle Index in Array", "Easy", "Prefix vs suffix balance"], ["LC 303 — Range Sum Query - Immutable", "Easy", "Precompute pref[r+1] - pref[l]"], ["LC 304 — Range Sum Query 2D - Immutable", "Medium", "2D inclusion-exclusion prefix matrix"], ["LC 560 — Subarray Sum Equals K", "Medium", "Prefix sum + frequency HashMap"], ["LC 523 — Continuous Subarray Sum", "Medium", "Store earliest index of prefix % k"], ["LC 525 — Contiguous Array", "Medium", "Treat 0 as -1 + prefix sum map"], ["LC 974 — Subarray Sums Divisible by K", "Medium", "Normalize mod + count remainder map"], ["LC 930 — Binary Subarrays With Sum", "Medium", "Prefix sum count map"], ["LC 1248 — Count Number of Nice Subarrays", "Medium", "Prefix odd-count frequency map"], ["LC 238 — Product of Array Except Self", "Medium", "Prefix product * suffix product"], ["LC 1413 — Minimum Value to Get Positive Step Sum", "Easy", "Track min prefix sum"], ["LC 1588 — Sum of All Odd Length Subarrays", "Easy", "Prefix sum or contribution count"], ["LC 383 — Ransom Note", "Easy", "Character frequency subtraction"], ["LC 387 — First Unique Character in a String", "Easy", "26-char count + first pass"], ["LC 205 — Isomorphic Strings", "Easy", "Bijective char-to-char mapping"], ["LC 290 — Word Pattern", "Easy", "Bijective word-to-char mapping"], ["LC 169 — Majority Element", "Easy", "Boyer-Moore Voting / HashMap"], ["LC 229 — Majority Element II", "Medium", "Extended Boyer-Moore (2 candidates)"], ["LC 349 — Intersection of Two Arrays", "Easy", "HashSet unique intersection"], ["LC 350 — Intersection of Two Arrays II", "Easy", "Frequency map decrements"], ["LC 554 — Brick Wall", "Medium", "HashMap of edge prefix offsets"], ["LC 1074 — Number of Submatrices That Sum to Target", "Hard", "Compress rows + 1D Subarray Sum K"], ["LC 363 — Max Sum of Rectangle No Larger Than K", "Hard", "2D prefix + ordered set lower_bound"], ["LC 689 — Maximum Sum of 3 Non-Overlapping Subarrays", "Hard", "Prefix window sums + left/right best"], ["LC 1477 — Find Two Non-Overlapping Sub-Arrays Sum Target", "Medium", "Prefix sum map + best min length"], ["LC 1094 — Car Pooling", "Medium", "Difference array sweep line"], ["LC 1109 — Corporate Flight Bookings", "Medium", "Difference array range additions"], ["LC 370 — Range Addition", "Medium", "Difference array O(1) range update"], ["LC 1314 — Matrix Block Sum", "Medium", "2D prefix sum clamped to bounds"], ["LC 454 — 4Sum II", "Medium", "HashMap of A+B sums matched against -(C+D)"], ["LC 532 — K-diff Pairs in an Array", "Medium", "Frequency map checking x + k"], ["LC 2006 — Count Number of Pairs With Abs Diff K", "Easy", "Frequency lookup x-k and x+k"], ["LC 1512 — Number of Good Pairs", "Easy", "Running count of seen elements"], ["LC 2215 — Find the Difference of Two Arrays", "Easy", "Set difference"], ["LC 771 — Jewels and Stones", "Easy", "HashSet lookup"], ["LC 1365 — How Many Numbers Are Smaller Than Current", "Easy", "Counting array + prefix sum"], ["LC 2559 — Count Vowel Strings in Ranges", "Medium", "Prefix sum of valid vowel strings"], ["LC 2381 — Shifting Letters II", "Medium", "Difference array mod 26"], ["Subarray with Zero Sum", "Easy", "Prefix sum seen before in HashSet"], ["Longest Subarray with Sum K (Positives & Negatives)", "Medium", "Earliest index of prefix sum in map"], ["Count Subarrays with Given XOR K", "Medium", "Prefix XOR frequency HashMap"], ["Equilibrium / Split Point with Equal Prefix-Suffix Sum", "Easy", "Total sum minus running prefix"]]}, {"id": "03", "name": "Sliding Window", "cue": "Contiguous subarray/substring of fixed size K or longest/shortest window satisfying a condition.", "questions": [["LC 643 — Maximum Average Subarray I", "Easy", "Fixed window of size k"], ["LC 1343 — Subarrays Size K & Avg >= Threshold", "Medium", "Fixed window sum >= k * threshold"], ["LC 1456 — Max Number of Vowels in Substring of Length K", "Medium", "Fixed window vowel counter"], ["LC 1876 — Substrings of Size Three with Distinct Chars", "Easy", "Fixed 3-char distinct check"], ["LC 2379 — Minimum Recolors to Get K Black Blocks", "Easy", "Min white count in size-k window"], ["LC 2461 — Maximum Sum of Distinct Subarrays Length K", "Medium", "Fixed window + uniqueness map"], ["LC 187 — Repeated DNA Sequences", "Medium", "Fixed length-10 rolling hash / set"], ["LC 219 — Contains Duplicate II", "Easy", "Window set of size k"], ["LC 220 — Contains Duplicate III", "Hard", "Window TreeSet / bucket diff"], ["LC 3 — Longest Substring Without Repeating Characters", "Medium", "Variable window + last seen index"], ["LC 209 — Minimum Size Subarray Sum", "Medium", "Shrink left while sum >= target"], ["LC 713 — Subarray Product Less Than K", "Medium", "Add (right - left + 1) per step"], ["LC 904 — Fruit Into Baskets", "Medium", "Longest subarray with <= 2 distinct"], ["LC 1004 — Max Consecutive Ones III", "Medium", "Longest window with <= k zeroes"], ["LC 485 — Max Consecutive Ones", "Easy", "Streak / zero-reset window"], ["LC 487 — Max Consecutive Ones II", "Medium", "At most 1 zero flip in window"], ["LC 1493 — Longest Subarray of 1s After Deleting One", "Medium", "Window with <= 1 zero minus 1"], ["LC 424 — Longest Repeating Character Replacement", "Medium", "len - maxFreq <= k"], ["LC 438 — Find All Anagrams in a String", "Medium", "Fixed window frequency match"], ["LC 567 — Permutation in String", "Medium", "Fixed window anagram check"], ["LC 76 — Minimum Window Substring", "Hard", "Contract left while all required chars met"], ["LC 30 — Substring with Concatenation of All Words", "Hard", "Word-stride sliding window"], ["LC 159 — Longest Substring with At Most 2 Distinct Chars", "Medium", "Map size <= 2"], ["LC 340 — Longest Substring with At Most K Distinct Chars", "Medium", "Map size <= k"], ["LC 395 — Longest Substring with At Least K Repeating Chars", "Medium", "Window per unique char count 1..26"], ["LC 992 — Subarrays with K Different Integers", "Hard", "atMost(K) - atMost(K - 1)"], ["LC 239 — Sliding Window Maximum", "Hard", "Monotonic decreasing deque"], ["LC 862 — Shortest Subarray with Sum at Least K", "Hard", "Prefix sums + monotonic deque"], ["LC 1423 — Maximum Points You Can Obtain from Cards", "Medium", "Min subarray sum of size n - k"], ["LC 1438 — Longest Continuous Subarray Abs Diff <= Limit", "Medium", "Two monotonic deques (max & min)"], ["LC 1208 — Get Equal Substrings Within Budget", "Medium", "Longest window with cost sum <= maxCost"], ["LC 1658 — Minimum Operations to Reduce X to Zero", "Medium", "Longest subarray summing to total - x"], ["LC 1695 — Maximum Erasure Value", "Medium", "Longest unique-element window sum"], ["LC 1052 — Grumpy Bookstore Owner", "Medium", "Fixed window of extra satisfied customers"], ["LC 1234 — Replace the Substring for Balanced String", "Medium", "Min window covering excess counts"], ["LC 1358 — Number of Substrings Containing All Three Chars", "Medium", "Shrink & add n - right"], ["LC 1838 — Frequency of the Most Frequent Element", "Medium", "Sort + window cost <= k"], ["LC 2024 — Maximize the Confusion of an Exam", "Medium", "Max window with <= k flips of T or F"], ["LC 2090 — K Radius Subarray Averages", "Medium", "Fixed window of diameter 2k + 1"], ["LC 2134 — Minimum Swaps to Group All 1s Together II", "Medium", "Circular fixed window of size totalOnes"], ["LC 1652 — Defuse the Bomb", "Easy", "Circular fixed window sum"], ["LC 2269 — Find the K-Beauty of a Number", "Easy", "Fixed digit-substring window"], ["LC 1297 — Maximum Number of Occurrences of Substring", "Medium", "MinSize window frequency map"], ["LC 978 — Longest Turbulent Subarray", "Medium", "Alternating sign window"], ["LC 995 — Minimum Number of K Consecutive Bit Flips", "Hard", "Flip-difference window queue"], ["LC 2009 — Minimum Number of Operations to Make Array Continuous", "Hard", "Sort unique + window [x, x+n-1]"], ["LC 121 — Best Time to Buy and Sell Stock", "Easy", "Track min left price / profit window"], ["LC 727 — Minimum Window Subsequence", "Hard", "Two-pass forward/backward window"], ["First Negative Integer in Every Window of Size K", "Easy", "Queue storing negative indices"], ["Count Distinct Elements in Every Window of Size K", "Easy", "Fixed window HashMap size"]]}, {"id": "04", "name": "Binary Search", "cue": "Sorted array, rotated array, monotonic answer space ('minimum max' / 'maximum min'), or O(log N).", "questions": [["LC 704 — Binary Search", "Easy", "Classic iterative lo <= hi"], ["LC 35 — Search Insert Position", "Easy", "Lower bound insertion index"], ["LC 34 — Find First and Last Position in Sorted Array", "Medium", "Lower & upper bound searches"], ["LC 69 — Sqrt(x)", "Easy", "Binary search on [1, x/2]"], ["LC 367 — Valid Perfect Square", "Easy", "Check mid * mid == num"], ["LC 278 — First Bad Version", "Easy", "Lower bound on monotonic boolean"], ["LC 374 — Guess Number Higher or Lower", "Easy", "Standard ternary-feedback binary search"], ["LC 441 — Arranging Coins", "Easy", "Find max k with k(k+1)/2 <= n"], ["LC 744 — Find Smallest Letter Greater Than Target", "Easy", "Upper bound wrap-around"], ["LC 33 — Search in Rotated Sorted Array", "Medium", "Identify sorted half per step"], ["LC 81 — Search in Rotated Sorted Array II", "Medium", "Handle nums[lo] == nums[mid] == nums[hi]"], ["LC 153 — Find Minimum in Rotated Sorted Array", "Medium", "Compare mid with right boundary"], ["LC 154 — Find Minimum in Rotated Sorted Array II", "Hard", "Shrink hi-- on duplicates"], ["LC 162 — Find Peak Element", "Medium", "Move toward ascending slope"], ["LC 852 — Peak Index in a Mountain Array", "Medium", "Compare arr[mid] < arr[mid+1]"], ["LC 1095 — Find in Mountain Array", "Hard", "Find peak + asc & desc binary searches"], ["LC 540 — Single Element in a Sorted Array", "Medium", "Even/odd index parity check"], ["LC 74 — Search a 2D Matrix", "Medium", "Flatten index or row-then-col search"], ["LC 240 — Search a 2D Matrix II", "Medium", "Staircase elimination from top-right"], ["LC 875 — Koko Eating Bananas", "Medium", "Binary search on eating speed k"], ["LC 1011 — Capacity To Ship Packages Within D Days", "Medium", "Binary search on ship weight capacity"], ["LC 410 — Split Array Largest Sum", "Hard", "Minimize maximum subarray sum"], ["LC 1482 — Minimum Number of Days to Make M Bouquets", "Medium", "Binary search on days + greedy check"], ["LC 1283 — Find the Smallest Divisor Given a Threshold", "Medium", "Binary search on divisor"], ["LC 1552 — Magnetic Force Between Two Balls", "Medium", "Maximize minimum distance"], ["LC 2064 — Minimized Maximum of Products Distributed", "Medium", "Binary search on max per store"], ["LC 1870 — Minimum Speed to Arrive on Time", "Medium", "Binary search on speed [1, 1e7]"], ["LC 4 — Median of Two Sorted Arrays", "Hard", "Partition shorter array in O(log(min(m,n)))"], ["LC 658 — Find K Closest Elements", "Medium", "Binary search on window start index"], ["LC 981 — Time Based Key-Value Store", "Medium", "Upper bound on sorted timestamps"], ["LC 528 — Random Pick with Weight", "Medium", "Prefix sums + binary search"], ["LC 378 — Kth Smallest Element in a Sorted Matrix", "Medium", "Binary search on value range"], ["LC 668 — Kth Smallest Number in Multiplication Table", "Hard", "Binary search + count <= mid per row"], ["LC 719 — Find K-th Smallest Pair Distance", "Hard", "Sort + binary search + two-pointer count"], ["LC 300 — Longest Increasing Subsequence (Patience Sort)", "Medium", "Binary search replacement in tails"], ["LC 436 — Find Right Interval", "Medium", "Sort starts + lower_bound"], ["LC 1351 — Count Negative Numbers in a Sorted Matrix", "Easy", "Row binary search or staircase"], ["LC 1539 — Kth Missing Positive Number", "Easy", "arr[mid] - (mid + 1) < k"], ["LC 2300 — Successful Pairs of Spells and Potions", "Medium", "Sort potions + lower_bound"], ["LC 1802 — Maximum Value at a Given Index in Bounded Array", "Medium", "Binary search + arithmetic series sum"], ["LC 222 — Count Complete Tree Nodes", "Easy", "Check left/right depth with binary search"], ["LC 349 / Lower & Upper Bound Implementation", "Easy", "Implement STL lower_bound & upper_bound"], ["Floor and Ceil in Sorted Array", "Easy", "Largest <= x and smallest >= x"], ["Count Occurrences in Sorted Array", "Easy", "upper_bound - lower_bound"], ["Find Number of Times Array Is Rotated", "Easy", "Index of minimum element"], ["Aggressive Cows (Maximize Min Distance)", "Medium", "Binary search on answer distance"], ["Book Allocation Problem", "Medium", "Minimize max pages assigned to student"], ["Painter's Partition Problem", "Medium", "Minimize max board length per painter"], ["Nth Root of M", "Easy", "Binary search on integer root [1..M]"], ["Median of Row-Wise Sorted Matrix", "Hard", "Binary search on value range + upper_bound"]]}, {"id": "05", "name": "Arrays, Kadane's & Matrix", "cue": "Contiguous max subarray, cyclic rotations, in-place indexing, or 2D grid/spiral/diagonal walks.", "questions": [["LC 53 — Maximum Subarray (Kadane's Algorithm)", "Medium", "Reset running sum when < 0"], ["LC 918 — Maximum Sum Circular Subarray", "Medium", "max(maxKadane, total - minKadane)"], ["LC 152 — Maximum Product Subarray", "Medium", "Track both maxProd and minProd"], ["LC 48 — Rotate Image (90 Degrees Clockwise)", "Medium", "Transpose + reverse each row"], ["LC 867 — Transpose Matrix", "Easy", "Swap rows and columns into C x R"], ["LC 54 — Spiral Matrix", "Medium", "Shrink top/bottom/left/right boundaries"], ["LC 59 — Spiral Matrix II", "Medium", "Fill 1..n^2 along shrinking spiral"], ["LC 73 — Set Matrix Zeroes", "Medium", "Use first row & col as O(1) markers"], ["LC 1572 — Matrix Diagonal Sum", "Easy", "Primary + secondary diagonal minus center"], ["LC 498 — Diagonal Traverse", "Medium", "Bounce along r + c diagonals"], ["LC 118 — Pascal's Triangle", "Easy", "dp[i][j] = prev[j-1] + prev[j]"], ["LC 119 — Pascal's Triangle II", "Easy", "Single row backwards update"], ["LC 31 — Next Permutation", "Medium", "Find pivot, swap next greater, reverse suffix"], ["LC 122 — Best Time to Buy and Sell Stock II", "Medium", "Sum all positive day-to-day gains"], ["LC 41 — First Missing Positive", "Hard", "Cyclic placement nums[i] -> index nums[i]-1"], ["LC 268 — Missing Number", "Easy", "XOR or n*(n+1)/2 minus sum"], ["LC 448 — Find All Numbers Disappeared in an Array", "Easy", "In-place sign negation marking"], ["LC 442 — Find All Duplicates in an Array", "Medium", "Sign flip index marking"], ["LC 287 — Find the Duplicate Number", "Medium", "Floyd's cycle detection on index graph"], ["LC 645 — Set Mismatch", "Easy", "In-place negation or math equations"], ["LC 1470 — Shuffle the Array", "Easy", "Interleave [0..n-1] and [n..2n-1]"], ["LC 1929 — Concatenation of Array", "Easy", "Append array to itself"], ["LC 1295 — Find Numbers with Even Number of Digits", "Easy", "Digit count / range check"], ["LC 1672 — Richest Customer Wealth", "Easy", "Max row sum across matrix"], ["LC 566 — Reshape the Matrix", "Easy", "Linear index mapping k / c, k % c"], ["LC 766 — Toeplitz Matrix", "Easy", "Check mat[i][j] == mat[i-1][j-1]"], ["LC 289 — Game of Life", "Medium", "Encode transition states in-place"], ["LC 36 — Valid Sudoku", "Medium", "Row, col, and 3x3 box bitmasks/sets"], ["LC 134 — Gas Station", "Medium", "Reset start when tank drops < 0"], ["LC 605 — Can Place Flowers", "Easy", "Check left & right empty neighbors"], ["LC 66 — Plus One", "Easy", "Propagate carry from last digit"], ["LC 1752 — Check if Array Is Sorted and Rotated", "Easy", "Count adjacent drops <= 1"], ["LC 189 — Left/Right Rotate Array by K", "Medium", "Block reversal trick"], ["LC 121 — Maximum Difference / Stock Profit", "Easy", "Track running minimum prefix"], ["LC 2016 — Maximum Difference Between Increasing Elements", "Easy", "Track min so far"], ["LC 1380 — Lucky Numbers in a Matrix", "Easy", "Min in row & max in col"], ["LC 832 — Flipping an Image", "Easy", "Reverse row + invert bits"], ["LC 1260 — Shift 2D Grid", "Easy", "1D flattened modular shift"], ["LC 1886 — Determine Whether Matrix Can Be Obtained By Rotation", "Easy", "Check 0, 90, 180, 270 degree rotations"], ["LC 2326 — Spiral Matrix IV", "Medium", "Fill spiral matrix from linked list"], ["LC 885 — Spiral Matrix III", "Medium", "Expanding step lengths 1,1,2,2,3,3"], ["LC 1749 — Maximum Absolute Sum of Any Subarray", "Medium", "max(maxKadane, abs(minKadane))"], ["LC 1186 — Maximum Subarray Sum with One Deletion", "Medium", "Track noDelete and oneDelete DP"], ["LC 1732 — Find the Highest Altitude", "Easy", "Running prefix max"], ["Leaders in an Array", "Easy", "Right-to-left running maximum scan"], ["Second Largest and Second Smallest Element", "Easy", "Single-pass boundary update"], ["Print Subarray with Maximum Sum", "Medium", "Track Kadane's start & end indices"], ["Row with Maximum Number of 1s", "Medium", "Staircase scan from top-right"], ["Boundary Traversal of Matrix", "Easy", "Top row, right col, bottom row, left col"], ["Wave Print of a 2D Matrix", "Easy", "Alternate down/up by column parity"]]}, {"id": "06", "name": "Linked List", "cue": "Dynamic Node pointers, in-place next/prev rewiring, fast/slow cycle checks, or merging sorted chains.", "questions": [["LC 206 — Reverse Linked List (Iterative & Recursive)", "Easy", "prev/curr/next 3-pointer flip"], ["LC 876 — Middle of the Linked List", "Easy", "Slow moves 1x, fast moves 2x"], ["LC 141 — Linked List Cycle", "Easy", "Floyd's tortoise and hare"], ["LC 142 — Linked List Cycle II (Find Cycle Start)", "Medium", "Reset slow to head after collision"], ["LC 21 — Merge Two Sorted Lists", "Easy", "Dummy head comparing l1 & l2"], ["LC 19 — Remove Nth Node From End of List", "Medium", "Fast leads slow by n steps"], ["LC 234 — Palindrome Linked List", "Easy", "Find middle, reverse 2nd half, compare"], ["LC 160 — Intersection of Two Linked Lists", "Easy", "Switch pointers across heads on null"], ["LC 203 — Remove Linked List Elements", "Easy", "Dummy node skipping val matches"], ["LC 83 — Remove Duplicates from Sorted List", "Easy", "Skip adjacent equal nodes"], ["LC 82 — Remove Duplicates from Sorted List II", "Medium", "Dummy node removing entire dup blocks"], ["LC 237 — Delete Node in a Linked List", "Medium", "Copy next value and bypass next"], ["LC 2 — Add Two Numbers", "Medium", "Digit-by-digit carry addition"], ["LC 445 — Add Two Numbers II", "Medium", "Stacks or reverse lists + add"], ["LC 24 — Swap Nodes in Pairs", "Medium", "Dummy pointer rewiring 2 nodes"], ["LC 25 — Reverse Nodes in k-Group", "Hard", "Check k nodes exist, reverse group, stitch"], ["LC 92 — Reverse Linked List II", "Medium", "Reverse sublist [left..right]"], ["LC 61 — Rotate List", "Medium", "Form ring, break at n - (k % n)"], ["LC 143 — Reorder List", "Medium", "Middle + reverse 2nd half + zip merge"], ["LC 328 — Odd Even Linked List", "Medium", "Separate odd & even chains, attach"], ["LC 86 — Partition List", "Medium", "Two dummy lists (< x and >= x)"], ["LC 148 — Sort List", "Medium", "Merge sort using slow/fast split"], ["LC 147 — Insertion Sort List", "Medium", "Insert each node into sorted dummy list"], ["LC 138 — Copy List with Random Pointer", "Medium", "Interleave clones or HashMap"], ["LC 146 — LRU Cache", "Medium", "Doubly Linked List + HashMap"], ["LC 460 — LFU Cache", "Hard", "Freq->DLL map + key->node map"], ["LC 23 — Merge k Sorted Lists", "Hard", "Min-heap or divide-and-conquer merge"], ["LC 109 — Convert Sorted List to BST", "Medium", "Middle node as root recursively"], ["LC 114 — Flatten Binary Tree to Linked List", "Medium", "Reverse postorder or Morris threading"], ["LC 430 — Flatten a Multilevel Doubly Linked List", "Medium", "Splice child list between curr & next"], ["LC 707 — Design Linked List", "Medium", "Implement get, addAtHead/Tail/Index, delete"], ["LC 725 — Split Linked List in Parts", "Medium", "Distribute quotient + remainder sizes"], ["LC 1721 — Swapping Nodes in a Linked List", "Medium", "Locate kth from start and kth from end"], ["LC 2095 — Delete the Middle Node of a Linked List", "Medium", "Slow/fast keeping prev pointer"], ["LC 2130 — Maximum Twin Sum of a Linked List", "Medium", "Reverse second half & take max pair sum"], ["LC 2807 — Insert GCD in Linked List", "Medium", "Insert gcd(a, b) between adjacent nodes"], ["LC 1019 — Next Greater Node In Linked List", "Medium", "Convert or stream into monotonic stack"], ["LC 1290 — Convert Binary Number in LL to Integer", "Easy", "ans = (ans << 1) | node->val"], ["LC 369 — Plus One Linked List", "Medium", "Track rightmost non-9 node"], ["LC 1472 — Design Browser History", "Medium", "Doubly linked list or stack"], ["Find Length of Loop in Linked List", "Easy", "Cycle until meeting slow again"], ["Remove Loop in Linked List", "Medium", "Find node before cycle entry, set null"], ["Add 1 to a Number Represented as Linked List", "Medium", "Recursive carry or reverse + add"], ["Sort a Linked List of 0s, 1s and 2s", "Easy", "Three dummy tails (zero, one, two)"], ["Segregate Even and Odd Valued Nodes", "Medium", "Split into even & odd dummy lists"], ["Flattening a Linked List (Bottom Pointers)", "Medium", "Merge two sorted bottom lists recursively"], ["Merge Sort for Doubly Linked List", "Medium", "Split & merge updating prev/next"], ["Pairs with Given Sum in Sorted Doubly LL", "Easy", "Head & tail opposite two pointers"], ["Remove Duplicates from Unsorted Linked List", "Easy", "HashSet of visited values"], ["Clone Doubly Linked List with Random Pointer", "Medium", "3-pass O(1) space interleaving"]]}, {"id": "07", "name": "Stack, Queue & Monotonic Stack", "cue": "Matching brackets, LIFO/FIFO simulation, expression parsing, or Next Greater/Smaller Element.", "questions": [["LC 20 — Valid Parentheses", "Easy", "Push opening brackets, match top on close"], ["LC 155 — Min Stack", "Medium", "Pair stack or auxiliary min stack"], ["LC 232 — Implement Queue using Stacks", "Easy", "Amortized O(1) input/output stacks"], ["LC 225 — Implement Stack using Queues", "Easy", "Rotate queue after push"], ["LC 150 — Evaluate Reverse Polish Notation", "Medium", "Pop two operands per operator"], ["LC 224 — Basic Calculator", "Hard", "Stack saving sign and running result"], ["LC 227 — Basic Calculator II", "Medium", "Resolve * and / immediately, sum stack"], ["LC 394 — Decode String", "Medium", "Stacks for repeat counts and prefixes"], ["LC 71 — Simplify Path", "Medium", "Split by '/' and handle '..' pops"], ["LC 1047 — Remove All Adjacent Duplicates In String", "Easy", "Stack/string pop matching top"], ["LC 1209 — Remove All Adjacent Duplicates II", "Medium", "Stack of (char, count) pairs"], ["LC 735 — Asteroid Collision", "Medium", "Pop smaller right-moving asteroids"], ["LC 496 — Next Greater Element I", "Easy", "Monotonic decreasing stack + map"], ["LC 503 — Next Greater Element II (Circular)", "Medium", "Traverse 2*n with modulo index"], ["LC 739 — Daily Temperatures", "Medium", "Decreasing stack of day indices"], ["LC 1475 — Final Prices With Special Discount", "Easy", "Next smaller-or-equal element"], ["LC 901 — Online Stock Span", "Medium", "Monotonic stack storing (price, span)"], ["LC 84 — Largest Rectangle in Histogram", "Hard", "Prev & next smaller bounds via stack"], ["LC 85 — Maximal Rectangle", "Hard", "Histogram solver row by row"], ["LC 907 — Sum of Subarray Minimums", "Medium", "Contribution = val * leftCount * rightCount"], ["LC 2104 — Sum of Subarray Ranges", "Medium", "Sum(max contributions) - Sum(min contributions)"], ["LC 1856 — Maximum Subarray Min-Product", "Medium", "Monotonic stack + prefix sum"], ["LC 402 — Remove K Digits", "Medium", "Monotonic increasing stack of digits"], ["LC 316 — Remove Duplicate Letters", "Medium", "Monotonic stack + last index + seen"], ["LC 1081 — Smallest Subsequence of Distinct Chars", "Medium", "Same monotonic stack greedy pattern"], ["LC 456 — 132 Pattern", "Medium", "Right-to-left stack tracking second largest"], ["LC 853 — Car Fleet", "Medium", "Sort by position + arrival time stack"], ["LC 962 — Maximum Width Ramp", "Medium", "Decreasing candidate stack + reverse scan"], ["LC 1944 — Number of Visible People in a Queue", "Hard", "Right-to-left decreasing height stack"], ["LC 946 — Validate Stack Sequences", "Medium", "Simulate push & greedy pop"], ["LC 921 — Minimum Add to Make Parentheses Valid", "Medium", "Track unmatched open & close"], ["LC 1249 — Minimum Remove to Make Valid Parentheses", "Medium", "Stack of unmatched '(' indices"], ["LC 32 — Longest Valid Parentheses", "Hard", "Stack of indices starting with -1"], ["LC 622 — Design Circular Queue", "Medium", "Fixed array with front, size, cap"], ["LC 641 — Design Circular Deque", "Medium", "Circular front/rear modular arithmetic"], ["LC 933 — Number of Recent Calls", "Easy", "Queue evicting timestamps < t - 3000"], ["LC 1700 — Number of Students Unable to Eat Lunch", "Easy", "Queue simulation or count 0/1"], ["LC 1823 — Find the Winner of the Circular Game", "Medium", "Queue rotation or Josephus DP"], ["LC 950 — Reveal Cards In Increasing Order", "Medium", "Reverse simulate with deque"], ["LC 649 — Dota2 Senate", "Medium", "Two index queues competing rounds"], ["LC 341 — Flatten Nested List Iterator", "Medium", "Stack flattening iterators lazily"], ["LC 1544 — Make The String Great", "Easy", "Pop adjacent upper/lower pairs"], ["LC 2454 — Next Greater Element IV", "Hard", "Two monotonic stacks (1st & 2nd greater)"], ["LC 1130 — Minimum Cost Tree From Leaf Values", "Medium", "Monotonic stack greedy local min merge"], ["Implement Two Stacks in One Array", "Easy", "Grow left from 0 and right from n-1"], ["Reverse a Stack Using Recursion", "Medium", "Pop all then insertAtBottom"], ["Sort a Stack Using Recursion", "Medium", "Pop all then sortedInsert"], ["Delete Middle Element of a Stack", "Easy", "Recursive pop to mid"], ["The Celebrity Problem", "Medium", "Stack/two-pointer elimination + verify"], ["First Non-Repeating Character in a Stream", "Medium", "Queue + 26-char frequency count"]]}, {"id": "08", "name": "Recursion & Backtracking", "cue": "Generate all subsets, combinations, permutations, partitions, or constraint-satisfaction boards.", "questions": [["LC 78 — Subsets", "Medium", "Include / exclude decision tree"], ["LC 90 — Subsets II (With Duplicates)", "Medium", "Sort + skip nums[i] == nums[i-1] at level"], ["LC 77 — Combinations", "Medium", "Pick k elements from 1..n"], ["LC 39 — Combination Sum", "Medium", "Reuse current index if sum <= target"], ["LC 40 — Combination Sum II", "Medium", "Sort + use once + skip level duplicates"], ["LC 216 — Combination Sum III", "Medium", "k distinct digits 1..9 summing to n"], ["LC 46 — Permutations", "Medium", "Swap-based or used[] array"], ["LC 47 — Permutations II (Unique)", "Medium", "Sort + skip unused duplicate sibling"], ["LC 22 — Generate Parentheses", "Medium", "Track open < n and close < open"], ["LC 17 — Letter Combinations of a Phone Number", "Medium", "Digit-to-letters branching"], ["LC 131 — Palindrome Partitioning", "Medium", "Cut prefix when palindrome, recurse suffix"], ["LC 93 — Restore IP Addresses", "Medium", "Partition into 4 valid 0..255 segments"], ["LC 79 — Word Search", "Medium", "4-dir grid DFS marking visited temporarily"], ["LC 212 — Word Search II", "Hard", "Trie + grid backtracking"], ["LC 51 — N-Queens", "Hard", "Track col, diag1 (r-c), diag2 (r+c)"], ["LC 52 — N-Queens II", "Hard", "Count valid queen placements"], ["LC 37 — Sudoku Solver", "Hard", "Try digits 1..9 respecting row/col/box"], ["LC 60 — Permutation Sequence", "Hard", "Factorial number system direct indexing"], ["LC 257 — Binary Tree Paths", "Easy", "Root-to-leaf path backtracking"], ["LC 113 — Path Sum II", "Medium", "Collect root-to-leaf paths summing to target"], ["LC 491 — Non-decreasing Subsequences", "Medium", "Set per recursion level to dedup"], ["LC 698 — Partition to K Equal Sum Subsets", "Medium", "Bucket filling + prune symmetric empty buckets"], ["LC 473 — Matchsticks to Square", "Medium", "Special case k = 4 equal-sum partition"], ["LC 1219 — Path with Maximum Gold", "Medium", "Start DFS from each non-zero cell"], ["LC 980 — Unique Paths III", "Hard", "Visit all non-obstacle cells exactly once"], ["LC 1079 — Letter Tile Possibilities", "Medium", "Count permutations over freq[26]"], ["LC 784 — Letter Case Permutation", "Medium", "Branch lower & upper for alpha chars"], ["LC 526 — Beautiful Arrangement", "Medium", "Place 1..n where val % i == 0 or i % val == 0"], ["LC 1239 — Max Length Concatenated String Unique Chars", "Medium", "Bitmask subset backtracking"], ["LC 1593 — Split String Into Max Unique Substrings", "Medium", "HashSet tracking chosen substrings"], ["LC 1849 — Splitting String Into Descending Consecutive Values", "Medium", "Parse prev - 1 segments"], ["LC 2044 — Count Number of Max Bitwise-OR Subsets", "Medium", "OR subsets recursively"], ["LC 1415 — Kth Lexicographical Happy String", "Medium", "3-way choice avoiding prev char"], ["LC 306 — Additive Number", "Medium", "Pick first two nums, verify sum chain"], ["LC 842 — Split Array into Fibonacci Sequence", "Medium", "32-bit int validation + backtrack"], ["LC 282 — Expression Add Operators", "Hard", "Track running val and prev operand for '*'"], ["LC 301 — Remove Invalid Parentheses", "Hard", "Min removals BFS / pruned DFS"], ["LC 89 — Gray Code", "Medium", "Mirror and prepend 1 bit recursively"], ["LC 140 — Word Break II", "Hard", "Memoized suffix sentence backtracking"], ["LC 386 — Lexicographical Numbers", "Medium", "DFS 1..9 then *10 + 0..9"], ["LC 50 — Pow(x, n)", "Medium", "Recursive binary exponentiation"], ["LC 1823 — Josephus Problem (Recursive)", "Medium", "(josephus(n-1, k) + k) % n"], ["LC 779 — K-th Symbol in Grammar", "Medium", "Half-size parent bit parity"], ["Tower of Hanoi", "Medium", "Move n-1 to aux, nth to dest, n-1 to dest"], ["Generate All Binary Strings Without Consecutive 1s", "Easy", "Track prevBit != 1"], ["Subset Sums I (All Subset Sums)", "Easy", "Pick / not pick accumulating sum"], ["Rat in a Maze Problem", "Medium", "Lexicographical D/L/R/U grid path search"], ["M-Coloring Problem", "Medium", "Assign 1..M colors checking adjacent vertices"], ["Print All Permutations of String Recursively", "Easy", "Index swap recursion"], ["Knight's Tour Problem", "Hard", "8-move Warnsdorff / backtracking walk"]]}, {"id": "09", "name": "Binary Trees & BST", "cue": "Hierarchical nodes; postorder/preorder/inorder DFS, level-order BFS, LCA, or BST sorted invariant.", "questions": [["LC 144 — Binary Tree Preorder Traversal", "Easy", "Root -> Left -> Right (DFS & iterative stack)"], ["LC 94 — Binary Tree Inorder Traversal", "Easy", "Left -> Root -> Right (BST sorted order)"], ["LC 145 — Binary Tree Postorder Traversal", "Easy", "Left -> Right -> Root"], ["LC 102 — Binary Tree Level Order Traversal", "Medium", "BFS queue processing level by level"], ["LC 103 — Binary Tree Zigzag Level Order Traversal", "Medium", "Alternate left-to-right & right-to-left"], ["LC 104 — Maximum Depth of Binary Tree", "Easy", "1 + max(leftDepth, rightDepth)"], ["LC 111 — Minimum Depth of Binary Tree", "Easy", "BFS shortest root-to-leaf path"], ["LC 226 — Invert Binary Tree", "Easy", "Swap left and right children recursively"], ["LC 100 — Same Tree", "Easy", "Compare val, left, right recursively"], ["LC 101 — Symmetric Tree", "Easy", "Mirror check isMirror(left, right)"], ["LC 110 — Balanced Binary Tree", "Easy", "Bottom-up height returning -1 if |lh-rh|>1"], ["LC 543 — Diameter of Binary Tree", "Easy", "Update max(lh + rh) during height DFS"], ["LC 124 — Binary Tree Maximum Path Sum", "Hard", "Update best with max(0,l)+max(0,r)+val"], ["LC 112 — Path Sum", "Easy", "Subtract node->val down to leaf"], ["LC 129 — Sum Root to Leaf Numbers", "Medium", "Pass curr = curr * 10 + node->val"], ["LC 437 — Path Sum III", "Medium", "Prefix sum HashMap on tree paths"], ["LC 236 — Lowest Common Ancestor of a Binary Tree", "Medium", "Return node if both left & right non-null"], ["LC 235 — Lowest Common Ancestor of a BST", "Medium", "Split point where p <= root <= q"], ["LC 199 — Binary Tree Right Side View", "Medium", "Last node per BFS level or reverse preorder"], ["LC 987 — Vertical Order Traversal of Binary Tree", "Hard", "Map (col, row) -> multiset"], ["LC 105 — Construct Binary Tree from Preorder & Inorder", "Medium", "Preorder root + inorder split map"], ["LC 106 — Construct Binary Tree from Inorder & Postorder", "Medium", "Postorder back root + inorder split"], ["LC 297 — Serialize and Deserialize Binary Tree", "Hard", "Preorder with '#' nulls or BFS"], ["LC 572 — Subtree of Another Tree", "Easy", "isSameTree check at matching roots"], ["LC 617 — Merge Two Binary Trees", "Easy", "Sum overlapping nodes recursively"], ["LC 662 — Maximum Width of Binary Tree", "Medium", "Normalize 0-based level indices"], ["LC 863 — All Nodes Distance K in Binary Tree", "Medium", "Parent pointers + BFS radius k"], ["LC 116 — Populating Next Right Pointers in Each Node", "Medium", "Level chaining using next pointers"], ["LC 98 — Validate Binary Search Tree", "Medium", "Pass valid (minBound, maxBound) range"], ["LC 230 — Kth Smallest Element in a BST", "Medium", "Inorder traversal stopping at k"], ["LC 700 — Search in a Binary Search Tree", "Easy", "Left if target < val else right"], ["LC 701 — Insert into a Binary Search Tree", "Medium", "Insert at matching null leaf"], ["LC 450 — Delete Node in a BST", "Medium", "Replace with inorder successor on 2 children"], ["LC 108 — Convert Sorted Array to BST", "Easy", "Mid element as root recursively"], ["LC 1008 — Construct BST from Preorder Traversal", "Medium", "Upper bound recursive construction"], ["LC 173 — Binary Search Tree Iterator", "Medium", "Controlled left-spine stack"], ["LC 99 — Recover Binary Search Tree", "Medium", "Find 1 or 2 swapped pairs in inorder"], ["LC 653 — Two Sum IV - Input is a BST", "Easy", "BST forward + reverse iterators"], ["LC 285 — Inorder Successor in BST", "Medium", "Tightest ancestor > p->val"], ["LC 1373 — Maximum Sum BST in Binary Tree", "Hard", "Bottom-up tuple (isBST, min, max, sum)"], ["LC 968 — Binary Tree Cameras", "Hard", "Greedy 3-state postorder DFS"], ["LC 2385 — Amount of Time for Binary Tree to Be Infected", "Medium", "Convert to undirected / parent BFS"], ["LC 958 — Check Completeness of a Binary Tree", "Medium", "No non-null node after first null in BFS"], ["Morris Inorder Traversal (O(1) Space)", "Hard", "Temporary threaded predecessor links"], ["Top View of Binary Tree", "Medium", "BFS tracking first node per vertical col"], ["Bottom View of Binary Tree", "Medium", "BFS overwriting last node per vertical col"], ["Boundary Traversal of Binary Tree", "Medium", "Left boundary + leaves + reverse right"], ["Children Sum Property in Binary Tree", "Medium", "Push deficit down, sum up on return"], ["Floor and Ceil in a BST", "Easy", "Binary walk tracking best candidate"], ["Largest BST Subtree Size", "Medium", "Postorder return (size, minVal, maxVal)"]]}, {"id": "10", "name": "Heap / Priority Queue", "cue": "Kth largest/smallest, Top K frequent, streaming median, or K-way merging.", "questions": [["LC 215 — Kth Largest Element in an Array", "Medium", "Min-heap of size k or Quickselect"], ["LC 703 — Kth Largest Element in a Stream", "Easy", "Maintain min-heap capped at size k"], ["LC 1046 — Last Stone Weight", "Easy", "Max-heap popping 2 heaviest stones"], ["LC 973 — K Closest Points to Origin", "Medium", "Max-heap of size k by x^2 + y^2"], ["LC 347 — Top K Frequent Elements", "Medium", "Frequency map + min-heap of size k"], ["LC 692 — Top K Frequent Words", "Medium", "Custom tie-breaker comparator heap"], ["LC 451 — Sort Characters By Frequency", "Medium", "Max-heap of (freq, char)"], ["LC 295 — Find Median from Data Stream", "Hard", "Lower max-heap + upper min-heap"], ["LC 480 — Sliding Window Median", "Hard", "Two heaps with lazy deletion"], ["LC 23 — Merge k Sorted Lists", "Hard", "Min-heap of k list heads"], ["LC 378 — Kth Smallest Element in Sorted Matrix", "Medium", "Min-heap advancing down rows"], ["LC 373 — Find K Pairs with Smallest Sums", "Medium", "Min-heap exploring (i, j+1) & (i+1, 0)"], ["LC 621 — Task Scheduler", "Medium", "Max-heap + cooldown queue / math"], ["LC 767 — Reorganize String", "Medium", "Greedy max-heap alternating top two chars"], ["LC 358 — Rearrange String k Distance Apart", "Hard", "Max-heap + cooldown queue of size k"], ["LC 1405 — Longest Happy String", "Medium", "Max-heap avoiding triple repeats"], ["LC 1337 — The K Weakest Rows in a Matrix", "Easy", "Sort / heap by (soldierCount, rowIdx)"], ["LC 1642 — Furthest Building You Can Reach", "Medium", "Min-heap replacing largest climbs with ladders"], ["LC 1834 — Single-Threaded CPU", "Medium", "Sort enqueueTime + min-heap by processingTime"], ["LC 253 — Meeting Rooms II", "Medium", "Min-heap of active meeting end times"], ["LC 2402 — Meeting Rooms III", "Hard", "Two min-heaps: free rooms & busy rooms"], ["LC 502 — IPO (Maximize Capital)", "Hard", "Sort capital + max-heap of affordable profits"], ["LC 857 — Minimum Cost to Hire K Workers", "Hard", "Sort by ratio + max-heap of k qualities"], ["LC 1354 — Construct Target Array With Multiple Sums", "Hard", "Reverse simulate max-heap using modulo"], ["LC 632 — Smallest Range Covering Elements from K Lists", "Hard", "Min-heap tracking current max"], ["LC 871 — Minimum Number of Refueling Stops", "Hard", "Max-heap of passed fuel stations"], ["LC 1383 — Maximum Performance of a Team", "Hard", "Sort efficiency desc + min-heap of speeds"], ["LC 1167 — Minimum Cost to Connect Sticks", "Medium", "Min-heap merging two smallest sticks"], ["LC 1962 — Remove Stones to Minimize the Total", "Medium", "Max-heap halving k times"], ["LC 2462 — Total Cost to Hire K Workers", "Medium", "Two boundary min-heaps"], ["LC 2336 — Smallest Number in Infinite Set", "Medium", "Counter + min-heap of added-back ints"], ["LC 2542 — Maximum Subsequence Score", "Medium", "Sort nums2 desc + min-heap of k nums1"], ["LC 1439 — Find Kth Smallest Sum Matrix Sorted Rows", "Hard", "Row-by-row K-smallest pair merge"], ["LC 264 — Ugly Number II", "Medium", "Min-heap or 2/3/5 pointer generation"], ["LC 313 — Super Ugly Number", "Medium", "Min-heap of prime multiples"], ["LC 786 — K-th Smallest Prime Fraction", "Medium", "Min-heap over fraction denominators"], ["LC 1094 — Car Pooling (Heap Approach)", "Medium", "Min-heap of drop-off stops"], ["LC 1845 — Seat Reservation Manager", "Medium", "Min-heap of unreserved seats"], ["LC 2208 — Minimum Operations to Halve Array Sum", "Medium", "Max-heap halving largest element"], ["LC 218 — The Skyline Problem", "Hard", "Sweep line + max-heap / multiset of heights"], ["LC 1675 — Minimize Deviation in Array", "Hard", "Double odds -> max-heap halve evens"], ["LC 1882 — Process Tasks Using Servers", "Medium", "Free servers heap + busy servers heap"], ["Implement Binary Min-Heap & Max-Heap", "Easy", "heapifyUp, heapifyDown, extractTop"], ["Build Heap in O(N) Time", "Easy", "Bottom-up siftDown from n/2 - 1"], ["Heap Sort Algorithm", "Medium", "Build max-heap + extract to end"], ["Check if Binary Tree Is a Max-Heap", "Easy", "Completeness + parent >= children"], ["Kth Smallest Element in Unsorted Array", "Medium", "Max-heap of size k"], ["Sort a Nearly Sorted (K-Sorted) Array", "Medium", "Min-heap window of size k + 1"], ["Merge K Sorted Arrays", "Medium", "Min-heap storing (val, arrIdx, elemIdx)"], ["Convert BST to Min-Heap", "Medium", "Inorder fill + preorder assignment"]]}, {"id": "11", "name": "Greedy & Intervals", "cue": "Sorting intervals by start/end, activity selection, jump reach, or local optimal choice.", "questions": [["LC 56 — Merge Intervals", "Medium", "Sort by start, extend overlapping end"], ["LC 57 — Insert Interval", "Medium", "Before, merge overlap, after"], ["LC 435 — Non-overlapping Intervals", "Medium", "Sort by end time (Activity Selection)"], ["LC 452 — Minimum Number of Arrows to Burst Balloons", "Medium", "Sort by end, shoot at earliest end"], ["LC 252 — Meeting Rooms", "Easy", "Sort starts, verify prevEnd <= currStart"], ["LC 986 — Interval List Intersections", "Medium", "Two pointers taking [max(s), min(e)]"], ["LC 1288 — Remove Covered Intervals", "Medium", "Sort start asc, end desc"], ["LC 2406 — Divide Intervals Into Min Number of Groups", "Medium", "Max overlapping intervals sweep line"], ["LC 763 — Partition Labels", "Medium", "Expand end to max(lastIndex[c])"], ["LC 55 — Jump Game", "Medium", "Track farthest reachable index"], ["LC 45 — Jump Game II", "Medium", "BFS-like level expansion of [l..r]"], ["LC 1024 — Video Stitching", "Medium", "Greedy interval extension covering [0..T]"], ["LC 1326 — Min Taps to Open to Water a Garden", "Hard", "Map taps to maxJump array + Jump Game II"], ["LC 53 — Maximum Subarray (Greedy Kadane)", "Medium", "Drop negative prefix sum"], ["LC 134 — Gas Station", "Medium", "Global gas >= cost + greedy reset"], ["LC 135 — Candy", "Hard", "Left-to-right pass + right-to-left pass"], ["LC 406 — Queue Reconstruction by Height", "Medium", "Sort h desc, k asc; insert at index k"], ["LC 860 — Lemonade Change", "Easy", "Prefer giving $10+$5 before three $5s"], ["LC 455 — Assign Cookies", "Easy", "Satisfy smallest greed with smallest cookie"], ["LC 122 — Best Time to Buy and Sell Stock II", "Medium", "Take every positive slope"], ["LC 678 — Valid Parenthesis String", "Medium", "Track [minOpen, maxOpen] range"], ["LC 846 — Hand of Straights", "Medium", "Always start sequence at smallest available"], ["LC 1296 — Divide Array in Sets of K Consecutive Numbers", "Medium", "Ordered frequency greedy build"], ["LC 1899 — Merge Triplets to Form Target Triplet", "Medium", "Filter <= target, check max == target"], ["LC 2136 — Earliest Possible Day of Full Bloom", "Hard", "Sort descending by growTime"], ["LC 1710 — Maximum Units on a Truck", "Easy", "Fractional-knapsack style sort by units/box"], ["LC 1005 — Maximize Sum After K Negations", "Easy", "Flip smallest negatives, flip min if k odd"], ["LC 948 — Bag of Tokens", "Medium", "Play smallest power face-up, largest face-down"], ["LC 1578 — Minimum Time to Make Rope Colorful", "Medium", "Keep max cost in consecutive group"], ["LC 1647 — Min Deletions to Make Char Frequencies Unique", "Medium", "Decrease duplicates down using seen set"], ["LC 1921 — Eliminate Maximum Number of Monsters", "Medium", "Sort by arrival time = dist / speed"], ["LC 1029 — Two City Scheduling", "Medium", "Sort by (costA - costB) saving"], ["LC 621 — Task Scheduler (Greedy Formula)", "Medium", "(maxFreq - 1) * (n + 1) + countMax"], ["LC 1481 — Least Number of Unique Integers After K Removals", "Medium", "Sort frequencies ascending"], ["LC 2279 — Maximum Bags With Full Capacity of Rocks", "Medium", "Fill smallest remaining gaps first"], ["LC 179 — Largest Number", "Medium", "Custom sort a + b > b + a"], ["LC 991 — Broken Calculator", "Medium", "Work backwards: divide even, else +1"], ["LC 1353 — Maximum Number of Events That Can Be Attended", "Medium", "Sort starts + min-heap of ends"], ["LC 757 — Set Intersection Size At Least Two", "Hard", "Sort end asc, start desc"], ["LC 330 — Patching Array", "Hard", "Extend reachable [1..miss-1] greedily"], ["LC 630 — Course Schedule III", "Hard", "Sort deadline + max-heap swap longest"], ["LC 1386 — Cinema Seat Allocation", "Medium", "Bitmask availability per reserved row"], ["N Meetings in One Room", "Easy", "Sort by end time, count non-overlapping"], ["Minimum Platforms Required for Railway Station", "Medium", "Two pointers on sorted arrivals & departures"], ["Job Sequencing Problem", "Medium", "Sort profit desc, assign latest free slot"], ["Fractional Knapsack", "Medium", "Sort by value/weight ratio descending"], ["Minimum Coins (Canonical Greedy)", "Easy", "Largest denomination first"], ["Huffman Encoding", "Medium", "Min-heap merging two lowest frequencies"], ["Shortest Job First (SJF) Average Wait Time", "Easy", "Sort burst times ascending"], ["Page Faults in LRU Cache", "Medium", "Track recency queue/list of capacity C"]]}, {"id": "12", "name": "Graphs", "cue": "Networks, grids/islands, dependencies (Topo Sort), shortest paths (BFS/Dijkstra), or Union-Find.", "questions": [["LC 200 — Number of Islands", "Medium", "Grid DFS/BFS flood fill"], ["LC 695 — Max Area of Island", "Medium", "Return component cell count in DFS"], ["LC 733 — Flood Fill", "Easy", "DFS/BFS changing connected color"], ["LC 994 — Rotting Oranges", "Medium", "Multi-source BFS by minute levels"], ["LC 542 — 01 Matrix", "Medium", "Multi-source BFS starting from all 0s"], ["LC 130 — Surrounded Regions", "Medium", "Mark border-connected 'O's as safe"], ["LC 417 — Pacific Atlantic Water Flow", "Medium", "Reverse DFS uphill from both oceans"], ["LC 1091 — Shortest Path in Binary Matrix", "Medium", "8-directional BFS"], ["LC 133 — Clone Graph", "Medium", "DFS/BFS with old->new node HashMap"], ["LC 1971 — Find if Path Exists in Graph", "Easy", "BFS / DFS / Union-Find connectivity"], ["LC 547 — Number of Provinces", "Medium", "Connected components in adjacency matrix"], ["LC 841 — Keys and Rooms", "Medium", "BFS/DFS reachability from room 0"], ["LC 207 — Course Schedule", "Medium", "Cycle check via Kahn's BFS or 3-color DFS"], ["LC 210 — Course Schedule II", "Medium", "Return topological ordering"], ["LC 802 — Find Eventual Safe States", "Medium", "Reverse graph Kahn's or cycle DFS"], ["LC 785 — Is Graph Bipartite?", "Medium", "2-coloring BFS/DFS"], ["LC 127 — Word Ladder", "Hard", "Shortest path BFS mutating 1 letter"], ["LC 126 — Word Ladder II", "Hard", "BFS distance DAG + DFS backtrack paths"], ["LC 261 — Graph Valid Tree", "Medium", "E == V - 1 and 1 connected component"], ["LC 323 — Number of Connected Components in Graph", "Medium", "Union-Find or DFS"], ["LC 684 — Redundant Connection", "Medium", "First edge forming cycle in Union-Find"], ["LC 721 — Accounts Merge", "Medium", "Union-Find grouping emails to account"], ["LC 1319 — Number of Operations to Make Network Connected", "Medium", "components - 1 if edges >= n - 1"], ["LC 990 — Satisfiability of Equality Equations", "Medium", "Union '==' first, verify '!='"], ["LC 269 — Alien Dictionary", "Hard", "Build char DAG + topological sort"], ["LC 743 — Network Delay Time", "Medium", "Dijkstra shortest path from k"], ["LC 787 — Cheapest Flights Within K Stops", "Medium", "Bellman-Ford k+1 rounds / state BFS"], ["LC 1631 — Path With Minimum Effort", "Medium", "Dijkstra minimizing max edge delta"], ["LC 1584 — Min Cost to Connect All Points", "Medium", "Prim's or Kruskal's MST"], ["LC 778 — Swim in Rising Water", "Hard", "Min-heap Dijkstra or binary search + DFS"], ["LC 1334 — City With Smallest Number of Neighbors Threshold", "Medium", "Floyd-Warshall all-pairs shortest path"], ["LC 1976 — Number of Ways to Arrive at Destination", "Medium", "Dijkstra + ways[v] accumulation"], ["LC 1192 — Critical Connections in a Network", "Hard", "Tarjan's bridges (tin & low arrays)"], ["LC 399 — Evaluate Division", "Medium", "Weighted directed graph BFS/DFS"], ["LC 2101 — Detonate the Maximum Bombs", "Medium", "Directed reachability DFS per node"], ["LC 947 — Most Stones Removed with Same Row or Col", "Medium", "DSU connecting row & col nodes"], ["LC 886 — Possible Bipartition", "Medium", "2-coloring dislike graph"], ["LC 934 — Shortest Bridge", "Medium", "DFS first island + BFS to second island"], ["LC 1129 — Shortest Path with Alternating Colors", "Medium", "BFS tracking (node, lastColor)"], ["LC 332 — Reconstruct Itinerary", "Hard", "Hierholzer's Eulerian path min-heap"], ["LC 847 — Shortest Path Visiting All Nodes", "Hard", "BFS over (node, visitedBitmask)"], ["LC 1368 — Min Cost to Make at Least One Valid Path", "Hard", "0-1 BFS with deque"], ["BFS & DFS Graph Traversals", "Easy", "Adjacency list traversal with visited[]"], ["Detect Cycle in Undirected Graph (BFS & DFS)", "Medium", "Track parent node during traversal"], ["Detect Cycle in Directed Graph (DFS)", "Medium", "pathVisited[] recursion stack check"], ["Shortest Path in Undirected Unit-Weight Graph", "Easy", "Simple BFS queue distances"], ["Shortest Path in Directed Acyclic Graph (DAG)", "Medium", "Topological order relaxation"], ["Bellman-Ford Algorithm (Negative Weights)", "Medium", "Relax all edges V-1 times + cycle check"], ["Strongly Connected Components (Kosaraju's)", "Hard", "Topo stack + transpose graph DFS"], ["Articulation Points in a Graph (Tarjan's)", "Hard", "low[v] >= tin[u] root/child check"]]}, {"id": "13", "name": "Dynamic Programming", "cue": "Overlapping subproblems + optimal substructure: count ways, min/max cost, subsequence, or knapsack.", "questions": [["LC 70 — Climbing Stairs", "Easy", "1D Fibonacci recurrence"], ["LC 746 — Min Cost Climbing Stairs", "Easy", "dp[i] = cost[i] + min(dp[i-1], dp[i-2])"], ["LC 198 — House Robber", "Medium", "max(skip, nums[i] + rob[i-2])"], ["LC 213 — House Robber II (Circular)", "Medium", "max(rob[0..n-2], rob[1..n-1])"], ["LC 337 — House Robber III (Tree DP)", "Medium", "Return {withRoot, withoutRoot} pair"], ["LC 91 — Decode Ways", "Medium", "1-digit and valid 2-digit transitions"], ["LC 322 — Coin Change", "Medium", "Unbounded knapsack min coins"], ["LC 518 — Coin Change II", "Medium", "Unbounded knapsack count combinations"], ["LC 377 — Combination Sum IV", "Medium", "Permutations count: target outer loop"], ["LC 279 — Perfect Squares", "Medium", "Min squares summing to n"], ["LC 139 — Word Break", "Medium", "dp[i] true if any dict word matches suffix"], ["LC 300 — Longest Increasing Subsequence", "Medium", "O(N^2) DP or O(N log N) patience sort"], ["LC 673 — Number of Longest Increasing Subsequence", "Medium", "Track length[i] and count[i]"], ["LC 354 — Russian Doll Envelopes", "Hard", "Sort w asc, h desc + LIS on h"], ["LC 416 — Partition Equal Subset Sum", "Medium", "0/1 Knapsack target = sum / 2"], ["LC 494 — Target Sum", "Medium", "Subset sum with difference = target"], ["LC 474 — Ones and Zeroes", "Medium", "2D cost 0/1 Knapsack (m zeroes, n ones)"], ["LC 1049 — Last Stone Weight II", "Medium", "Minimize |S1 - S2| via subset sum"], ["LC 62 — Unique Paths", "Medium", "2D grid dp[r][c] = top + left"], ["LC 63 — Unique Paths II (With Obstacles)", "Medium", "Set dp[r][c] = 0 on obstacle"], ["LC 64 — Minimum Path Sum", "Medium", "grid[r][c] + min(top, left)"], ["LC 120 — Triangle", "Medium", "Bottom-up O(N) space row DP"], ["LC 931 — Minimum Falling Path Sum", "Medium", "Min of 3 upper neighbors"], ["LC 221 — Maximal Square", "Medium", "1 + min(top, left, diag)"], ["LC 1143 — Longest Common Subsequence", "Medium", "Match -> 1+diag else max(top, left)"], ["LC 516 — Longest Palindromic Subsequence", "Medium", "LCS(s, reverse(s)) or interval DP"], ["LC 5 — Longest Palindromic Substring", "Medium", "Expand around center or 2D DP"], ["LC 647 — Palindromic Substrings", "Medium", "Count palindromic centers / DP table"], ["LC 1312 — Minimum Insertion Steps to Make Palindrome", "Hard", "n - LPS(s)"], ["LC 583 — Delete Operation for Two Strings", "Medium", "m + n - 2 * LCS"], ["LC 1092 — Shortest Common Supersequence", "Hard", "Reconstruct string from LCS DP table"], ["LC 115 — Distinct Subsequences", "Hard", "Match: take + skip; mismatch: skip"], ["LC 72 — Edit Distance", "Medium", "Insert, delete, replace min ops"], ["LC 44 — Wildcard Matching", "Hard", "'?' single char, '*' empty or sequence"], ["LC 10 — Regular Expression Matching", "Hard", "'.' single char, 'x*' zero or more"], ["LC 97 — Interleaving String", "Medium", "dp[i][j] matching s3[i+j-1]"], ["LC 123 — Best Time to Buy and Sell Stock III", "Hard", "At most 2 transactions state machine"], ["LC 188 — Best Time to Buy and Sell Stock IV", "Hard", "At most k transactions DP"], ["LC 309 — Best Time to Buy & Sell Stock Cooldown", "Medium", "States: hold, sold, rest"], ["LC 714 — Best Time to Buy & Sell Stock with Fee", "Medium", "Pay transaction fee on sell/buy"], ["LC 312 — Burst Balloons", "Hard", "Interval DP: burst k last in [i..j]"], ["LC 1547 — Minimum Cost to Cut a Stick", "Hard", "Sort cuts + interval DP"], ["LC 1039 — Minimum Score Triangulation of Polygon", "Medium", "Interval DP choosing vertex k"], ["LC 329 — Longest Increasing Path in a Matrix", "Hard", "Memoized 4-dir DFS DAG DP"], ["LC 1235 — Maximum Profit in Job Scheduling", "Hard", "Sort end time + DP + binary search"], ["0/1 Knapsack Problem", "Medium", "1D backwards capacity DP"], ["Unbounded Knapsack & Rod Cutting", "Medium", "1D forwards length DP"], ["Subset Sum & Partition Min Sum Difference", "Medium", "Check reachable sums up to total/2"], ["Matrix Chain Multiplication (MCM)", "Hard", "Partition (i..k) + (k+1..j) + dims cost"], ["Longest Common Substring", "Medium", "Reset dp[i][j] = 0 on mismatch"]]}];
+
+      function getQuestionKey(patternId, title) {
+        return patternId + "::" + title;
+      }
+
+      function getTotalCount() {
+        let total = 0;
+        for (const p of PATTERNS) {
+          total += p.questions.length;
+        }
+        return total;
+      }
+
+      function loadMap(storageKey) {
+        const map = {};
+        try {
+          const raw = localStorage.getItem(storageKey);
+          if (!raw) return map;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+            for (const k of Object.keys(parsed)) {
+              if (typeof parsed[k] === "boolean") {
+                map[k] = parsed[k];
+              }
+            }
+          }
+        } catch (_err) {
+          // Ignore storage read restrictions
+        }
+        return map;
+      }
+
+      function saveMap(storageKey, map) {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(map));
+        } catch (_err) {
+          // Ignore storage write restrictions
+        }
+      }
+
+      let solvedMap = loadMap(SOLVED_KEY);
+      let collapsedMap = loadMap(COLLAPSE_KEY);
+      let activePattern = "all";
+      let activeDiff = "all";
+      let activeStatus = "all";
+      let searchQuery = "";
+
+      const patternsContainer = document.getElementById("patterns-container");
+      const patternPillsEl = document.getElementById("pattern-pills");
+      const searchBox = document.getElementById("search-box");
+      const toggleCollapseBtn = document.getElementById("toggle-collapse-btn");
+      const untickAllBtn = document.getElementById("untick-all-btn");
+      const totalQuestionsEl = document.getElementById("total-questions");
+      const progressText = document.getElementById("progress-text");
+      const progressFill = document.getElementById("progress-fill");
+      const filterSummaryEl = document.getElementById("filter-summary");
+      const summarySubtitle = document.getElementById("summary-subtitle");
+      const diffButtons = Array.from(document.querySelectorAll("[data-diff]"));
+      const statusButtons = Array.from(document.querySelectorAll("[data-status]"));
+
+      function createChevronSvg() {
+        const svgNS = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("viewBox", "0 0 16 16");
+        svg.setAttribute("aria-hidden", "true");
+        svg.classList.add("chevron");
+        const path = document.createElementNS(svgNS, "path");
+        path.setAttribute("d", "M6 3.5 L10.5 8 L6 12.5");
+        svg.appendChild(path);
+        return svg;
+      }
+
+      function createTickSvg() {
+        const svgNS = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(svgNS, "svg");
+        svg.setAttribute("viewBox", "0 0 16 16");
+        svg.setAttribute("aria-hidden", "true");
+        svg.classList.add("tick-svg");
+        const path = document.createElementNS(svgNS, "path");
+        path.setAttribute("d", "M3.2 8.4 L6.5 11.7 L12.8 4.5");
+        svg.appendChild(path);
+        return svg;
+      }
+
+      function updateOverallProgress() {
+        const total = getTotalCount();
+        let solved = 0;
+        for (const p of PATTERNS) {
+          for (const q of p.questions) {
+            if (solvedMap[getQuestionKey(p.id, q[0])]) solved++;
+          }
+        }
+        const pct = total === 0 ? 0 : Math.round((solved / total) * 100);
+        totalQuestionsEl.textContent = String(total);
+        summarySubtitle.textContent = PATTERNS.length + " core DSA patterns · " + total + " curated questions (50 per pattern).";
+        progressText.textContent = solved + " / " + total + " (" + pct + "%)";
+        progressFill.style.width = pct + "%";
+      }
+
+      function updateCollapseButtonLabel() {
+        const allCollapsed = PATTERNS.every(function (p) {
+          return Boolean(collapsedMap[p.id]);
+        });
+        toggleCollapseBtn.textContent = allCollapsed ? "Expand all" : "Collapse all";
+      }
+
+      function renderPatternPills() {
+        patternPillsEl.replaceChildren();
+        const total = getTotalCount();
+
+        const allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.className = "pill";
+        allBtn.textContent = "All Patterns (" + total + ")";
+        allBtn.setAttribute("aria-pressed", String(activePattern === "all"));
+        allBtn.addEventListener("click", function () {
+          activePattern = "all";
+          renderPatternPills();
+          renderPatterns();
+        });
+        patternPillsEl.appendChild(allBtn);
+
+        for (const p of PATTERNS) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "pill";
+          btn.textContent = p.id + " " + p.name + " (" + p.questions.length + ")";
+          btn.setAttribute("aria-pressed", String(activePattern === p.id));
+          btn.addEventListener("click", function () {
+            activePattern = p.id;
+            renderPatternPills();
+            renderPatterns();
+          });
+          patternPillsEl.appendChild(btn);
+        }
+      }
+
+      function renderPatterns() {
+        patternsContainer.replaceChildren();
+        const total = getTotalCount();
+        const query = searchQuery.trim().toLowerCase();
+        let visibleSections = 0;
+        let visibleQuestions = 0;
+
+        for (const p of PATTERNS) {
+          if (activePattern !== "all" && activePattern !== p.id) continue;
+
+          const filtered = [];
+          for (let i = 0; i < p.questions.length; i++) {
+            const q = p.questions[i];
+            const title = q[0];
+            const diff = q[1];
+            const hint = q[2];
+            const qKey = getQuestionKey(p.id, title);
+            const isChecked = Boolean(solvedMap[qKey]);
+
+            if (activeDiff !== "all" && diff !== activeDiff) continue;
+            if (activeStatus === "done" && !isChecked) continue;
+            if (activeStatus === "pending" && isChecked) continue;
+            if (query) {
+              const hay = (title + " " + hint + " " + diff + " " + p.name).toLowerCase();
+              if (!hay.includes(query)) continue;
+            }
+            filtered.push({ num: i + 1, title: title, diff: diff, hint: hint, key: qKey });
+          }
+
+          if (filtered.length === 0) continue;
+          visibleSections++;
+          visibleQuestions += filtered.length;
+
+          const details = document.createElement("details");
+          details.className = "pattern-section";
+          details.open = query.length > 0 ? true : !Boolean(collapsedMap[p.id]);
+
+          const summary = document.createElement("summary");
+          summary.className = "pattern-header";
+
+          const titleWrap = document.createElement("div");
+          titleWrap.className = "pattern-title-wrap";
+
+          const h2 = document.createElement("h2");
+          h2.className = "pattern-title";
+          h2.textContent = p.id + ". " + p.name;
+
+          titleWrap.append(createChevronSvg(), h2);
+
+          function getSolvedInPattern() {
+            let cnt = 0;
+            for (const q of p.questions) {
+              if (solvedMap[getQuestionKey(p.id, q[0])]) cnt++;
+            }
+            return cnt;
+          }
+
+          const countSpan = document.createElement("span");
+          countSpan.className = "pattern-count";
+          countSpan.textContent = getSolvedInPattern() + " / " + p.questions.length + " solved";
+
+          summary.append(titleWrap, countSpan);
+          details.appendChild(summary);
+
+          details.addEventListener("toggle", function () {
+            if (searchQuery.trim().length > 0) return;
+            collapsedMap[p.id] = !details.open;
+            saveMap(COLLAPSE_KEY, collapsedMap);
+            updateCollapseButtonLabel();
+          });
+
+          const cue = document.createElement("p");
+          cue.className = "cue-banner";
+          cue.textContent = "When to use: " + p.cue;
+          details.appendChild(cue);
+
+          const ul = document.createElement("ul");
+          ul.className = "question-list";
+
+          for (const item of filtered) {
+            const isChecked = Boolean(solvedMap[item.key]);
+
+            const li = document.createElement("li");
+            li.className = "question-row";
+
+            const left = document.createElement("div");
+            left.className = "question-left";
+
+            const label = document.createElement("label");
+            label.className = "tick-label";
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.className = "tick-input";
+            checkbox.checked = isChecked;
+            checkbox.setAttribute("aria-label", "Mark " + item.title + " as solved");
+
+            const box = document.createElement("span");
+            box.className = "tick-box";
+            box.appendChild(createTickSvg());
+            label.append(checkbox, box);
+
+            const numSpan = document.createElement("span");
+            numSpan.className = "q-num";
+            numSpan.textContent = String(item.num).padStart(2, "0");
+
+            const info = document.createElement("div");
+            info.className = "question-info";
+
+            const nameSpan = document.createElement("span");
+            nameSpan.className = "question-name";
+            nameSpan.textContent = item.title;
+
+            const hintSpan = document.createElement("span");
+            hintSpan.className = "question-hint";
+            hintSpan.textContent = item.hint;
+
+            info.append(nameSpan, hintSpan);
+            left.append(label, numSpan, info);
+
+            const badge = document.createElement("span");
+            badge.className = "diff-badge " + item.diff.toLowerCase();
+            badge.textContent = item.diff;
+
+            checkbox.addEventListener("change", function () {
+              solvedMap[item.key] = checkbox.checked;
+              saveMap(SOLVED_KEY, solvedMap);
+              updateOverallProgress();
+              if (activeStatus !== "all") {
+                renderPatterns();
+              } else {
+                countSpan.textContent = getSolvedInPattern() + " / " + p.questions.length + " solved";
+              }
+            });
+
+            li.append(left, badge);
+            ul.appendChild(li);
+          }
+
+          details.appendChild(ul);
+          patternsContainer.appendChild(details);
+        }
+
+        filterSummaryEl.textContent = "Showing " + visibleQuestions + " of " + total + " total questions";
+
+        if (visibleSections === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          empty.textContent = "No questions match the current search or filter.";
+          patternsContainer.appendChild(empty);
+        }
+      }
+
+      searchBox.addEventListener("input", function () {
+        searchQuery = searchBox.value;
+        renderPatterns();
+      });
+
+      for (const btn of diffButtons) {
+        btn.addEventListener("click", function () {
+          activeDiff = btn.getAttribute("data-diff") || "all";
+          for (const other of diffButtons) {
+            other.setAttribute("aria-pressed", String(other === btn));
+          }
+          renderPatterns();
+        });
+      }
+
+      for (const btn of statusButtons) {
+        btn.addEventListener("click", function () {
+          activeStatus = btn.getAttribute("data-status") || "all";
+          for (const other of statusButtons) {
+            other.setAttribute("aria-pressed", String(other === btn));
+          }
+          renderPatterns();
+        });
+      }
+
+      toggleCollapseBtn.addEventListener("click", function () {
+        const allCollapsed = PATTERNS.every(function (p) {
+          return Boolean(collapsedMap[p.id]);
+        });
+        const nextCollapsed = !allCollapsed;
+        for (const p of PATTERNS) {
+          collapsedMap[p.id] = nextCollapsed;
+        }
+        saveMap(COLLAPSE_KEY, collapsedMap);
+        updateCollapseButtonLabel();
+        renderPatterns();
+      });
+
+      untickAllBtn.addEventListener("click", function () {
+        solvedMap = {};
+        saveMap(SOLVED_KEY, solvedMap);
+        updateOverallProgress();
+        renderPatterns();
+      });
+
+      updateOverallProgress();
+      updateCollapseButtonLabel();
+      renderPatternPills();
+      renderPatterns();
+    })();
+  </script>
+</body>
+</html>
