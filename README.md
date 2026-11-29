@@ -130,6 +130,11 @@ dsa_cpp/
 │   ├── 08_multilevel_inheritance.cpp  # Multilevel inheritance (Vechical -> Car -> SportsCar), protected access
 │   └── comments_guide.txt             # Visual comments guide (// !, // ?, // *, // TODO, // NOTE)
 │
+├── 10_linked_list/
+│   ├── 01_singly_linked_list_insertion.cpp # SinglyLinkList class, inserAThead, inserATail, insertAtanyaddress, insertAtanyposition
+│   ├── 02_linear_search_in_linked_list.cpp # linearLinkedlistsearch in SinglyLinkList
+│   └── 03_reverse_printing_linked_list.cpp # rev_linked_list_printing recursive reverse print
+│
 ├── leetcode/
 │   ├── arrays/
 │   │   ├── lc_0033_search_in_rotated_sorted_array.cpp
@@ -246,6 +251,9 @@ Use this lookup table to quickly locate any file and understand what it covers:
 | **09 OOP** | `09_oops/07_inheritance_basics.cpp` | Single & hierarchical inheritance, constructor chaining `: Vehical(...)`, method override |
 | **09 OOP** | `09_oops/08_multilevel_inheritance.cpp` | Multilevel inheritance (`Vechical` $\to$ `Car` $\to$ `SportsCar`), `protected` access, `friend` |
 | **09 OOP** | `09_oops/comments_guide.txt` | Better Comments cheat sheet for standardized code documentation |
+| **10 Linked List** | `10_linked_list/01_singly_linked_list_insertion.cpp` | `SinglyLinkList` class, `inserAThead`, `inserATail`, `insertAtanyaddress`, `insertAtanyposition` |
+| **10 Linked List** | `10_linked_list/02_linear_search_in_linked_list.cpp` | `linearLinkedlistsearch` traversing `SinglyLinkList` nodes |
+| **10 Linked List** | `10_linked_list/03_reverse_printing_linked_list.cpp` | `rev_linked_list_printing` printing linked list in reverse via recursion |
 | **LeetCode** | `leetcode/arrays/lc_0033_search_in_rotated_sorted_array.cpp` | LC 33: Search in Rotated Sorted Array ($O(\log N)$) |
 | **LeetCode** | `leetcode/arrays/lc_0034_find_first_and_last_position_of_element_in_sorted_array.cpp` | LC 34: Find First and Last Position in Sorted Array ($O(\log N)$) |
 | **LeetCode** | `leetcode/arrays/lc_0048_rotate_image.cpp` | LC 48: Rotate Image 90° clockwise in-place ($O(N^2)$) |
@@ -446,7 +454,13 @@ Core Object-Oriented Programming pillars, design patterns, and C++ language mech
     - `// TODO` Upcoming refactors / tasks
     - `// NOTE` Key architectural observations
 
-### 10. LeetCode Practice (`leetcode/arrays/`)
+### 10. Linked List (`10_linked_list/`)
+Dynamic pointer-based linear data structures using heap allocation:
+- **`01_singly_linked_list_insertion.cpp`**: `SinglyLinkList` node class (`data`, `next_address`), `inserAThead`, `inserATail`, `insertAtanyaddress`, `insertAtanyposition`, and pointer traversal to `nullptr`.
+- **`02_linear_search_in_linked_list.cpp`**: `linearLinkedlistsearch` scanning `SinglyLinkList` nodes sequentially in \(O(N)\) time.
+- **`03_reverse_printing_linked_list.cpp`**: `rev_linked_list_printing` recursively printing a `SinglyLinkList` from tail to head.
+
+### 11. LeetCode Practice (`leetcode/arrays/`, `leetcode/strings/`)
 Dedicated competitive programming problem solutions, organized cleanly and numbered by question:
 
 1. **LeetCode 33: Search in Rotated Sorted Array (`lc_0033_search_in_rotated_sorted_array.cpp`)**:
