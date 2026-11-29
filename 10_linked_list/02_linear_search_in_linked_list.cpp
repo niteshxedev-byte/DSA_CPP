@@ -2,39 +2,47 @@
 
 using namespace std;
 
-class SinglyLinkList {
+class SinglelyLinkedList {
 public:
   int data;
-  SinglyLinkList *next_address;
+  SinglelyLinkedList *next_node_add;
 
-  SinglyLinkList(int data) {
+  SinglelyLinkedList(int data) {
     this->data = data;
-    next_address = nullptr;
+    this->next_node_add = nullptr;
   }
 };
 
-SinglyLinkList *linearLinkedlistsearch(SinglyLinkList *temp, int target) {
-
-  while (temp != nullptr) {
-    if (temp->data == target) {
-      return temp;
+SinglelyLinkedList *searchinLinkedlist(SinglelyLinkedList *address, int target) {
+  while (address != nullptr) {
+    if (address->data == target) {
+      return address;
     }
-    temp = temp->next_address;
+    address = address->next_node_add;
   }
   return nullptr;
 }
 
 int main() {
-  SinglyLinkList *head = new SinglyLinkList(5);
-  head->next_address = new SinglyLinkList(10);
-  head->next_address->next_address = new SinglyLinkList(20);
-  head->next_address->next_address->next_address = new SinglyLinkList(30);
+  SinglelyLinkedList *head = new SinglelyLinkedList(10);
+  SinglelyLinkedList *b = new SinglelyLinkedList(20);
+  SinglelyLinkedList *tail = new SinglelyLinkedList(30);
 
-  SinglyLinkList *ans = linearLinkedlistsearch(head, 20);
-  if (ans != nullptr) {
-    cout << "Found: " << ans->data << endl;
+  head->next_node_add = b;
+  b->next_node_add = tail;
+
+  SinglelyLinkedList *test = searchinLinkedlist(head, 20);
+  if (test != nullptr) {
+    cout << "Found: " << test->data << endl;
   } else {
     cout << "Not found" << endl;
+  }
+
+  SinglelyLinkedList *missing = searchinLinkedlist(head, 99);
+  if (missing != nullptr) {
+    cout << "Found: " << missing->data << endl;
+  } else {
+    cout << "Target 99: Not found" << endl;
   }
 
   return 0;

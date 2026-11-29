@@ -1,43 +1,56 @@
 #include <bits/stdc++.h>
 
-
 using namespace std;
 
-class SinglyLinkList {
+class SinglelyLinkedList {
 public:
   int data;
-  SinglyLinkList *next_address;
+  SinglelyLinkedList *next_node_add;
 
-  SinglyLinkList(int data) {
+  SinglelyLinkedList(int data) {
     this->data = data;
-    next_address = nullptr;
+    this->next_node_add = nullptr;
   }
 };
 
-void rev_linked_list_printing(SinglyLinkList *temp ) {
-    if(temp==nullptr){
-        return;
-    }
+void revprintlistfrec(SinglelyLinkedList *address) {
+  if (address == nullptr) {
+    return;
+  }
+  revprintlistfrec(address->next_node_add);
 
+  cout << address->data << endl;
+}
 
-     rev_linked_list_printing(temp->next_address);
+void revprintlist(SinglelyLinkedList *address) {
+  vector<SinglelyLinkedList *> temp;
 
+  while (address != nullptr) {
+    temp.push_back(address);
+    address = address->next_node_add;
+  }
 
-    cout<<temp->data<<"->";
-    
+  int n = temp.size();
 
-
- 
-};
+  for (int i = n - 1; i >= 0; i--) {
+    cout << temp[i]->data << " ";
+  }
+  cout << endl;
+}
 
 int main() {
-  SinglyLinkList *head = new SinglyLinkList(5);
-  head->next_address = new SinglyLinkList(10);
-  head->next_address->next_address = new SinglyLinkList(20);
-  head->next_address->next_address->next_address = new SinglyLinkList(30);
+  SinglelyLinkedList *head = new SinglelyLinkedList(10);
+  SinglelyLinkedList *b = new SinglelyLinkedList(20);
+  SinglelyLinkedList *tail = new SinglelyLinkedList(30);
 
- rev_linked_list_printing(head);
- cout<<"nullptr";
+  head->next_node_add = b;
+  b->next_node_add = tail;
+
+  cout << "Reverse print (recursive):" << endl;
+  revprintlistfrec(head);
+
+  cout << "Reverse print (iterative vector): ";
+  revprintlist(head);
 
   return 0;
 }

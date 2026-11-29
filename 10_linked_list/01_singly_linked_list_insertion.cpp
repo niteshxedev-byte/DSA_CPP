@@ -2,98 +2,93 @@
 
 using namespace std;
 
-class SinglyLinkList {
+class SinglelyLinkedList {
 public:
   int data;
-  SinglyLinkList *next_address;
+  SinglelyLinkedList *next_node_add;
 
-  SinglyLinkList(int data) {
+  SinglelyLinkedList(int data) {
     this->data = data;
-    next_address = nullptr;
+    this->next_node_add = nullptr;
   }
 };
 
-SinglyLinkList *inserAThead(SinglyLinkList *head, int value) {
-  SinglyLinkList *newnode = new SinglyLinkList(value);
-  newnode->next_address = head;
-  return newnode;
-}
-
-SinglyLinkList *inserATail(SinglyLinkList *tail, int value) {
-  SinglyLinkList *newnode = new SinglyLinkList(value);
-  if (tail != nullptr) {
-    tail->next_address = newnode;
-  }
-
-  return newnode;
-}
-
-SinglyLinkList *insertAtanyaddress(SinglyLinkList* start, SinglyLinkList* end, int value) {
-  // create new node
-  SinglyLinkList *new_node = new SinglyLinkList(value);
-
-  // fix the memoryaddresses
-  start->next_address = new_node;
-  new_node->next_address = end;
-
-  // return
-  return new_node;
-}
-
-
-SinglyLinkList *insertAtanyposition(SinglyLinkList* head, int pos, int value) {
-  // create new node
-  SinglyLinkList *new_node = new SinglyLinkList(value);
-
-  // Case 1: Agar 1st position (head) par dalna ho
-if(pos ==1){
-  new_node->next_address = head;
-  return new_node;
-}
-
-//  case 2 bech main yh end main dalna ho mtlb pos >1
-
-SinglyLinkList* start = head;
-for(int i = 1;i<pos-1&&start!=nullptr ;i++ ){
-   start = start->next_address;
-}
-
-
- if (start != nullptr) {
-
-    new_node->next_address  = start->next_address; 
-    start->next_address= new_node;
- }
-  
-
-  // return
-  return new_node;
-}
-
-
-
-
-
-int main() {
-
-  SinglyLinkList *head = new SinglyLinkList(10);
-
-  SinglyLinkList *tail = head;
-
-  tail = inserATail(tail, 20); // List: 10 -> 20
-  tail = inserATail(tail, 30); // List: 10 -> 20 -> 30
-  head = inserAThead(head, 5); // List: 5 -> 10 -> 20 -> 30
-
-  SinglyLinkList *temp = head;
-
-  while (temp != nullptr) {
-
-    cout << temp->data << "->";
-
-    temp = temp->next_address;
+void printTheLinkedlist(SinglelyLinkedList *address) {
+  while (address != nullptr) {
+    cout << address->data << " -> ";
+    address = address->next_node_add;
   }
   cout << "nullptr" << endl;
+}
+
+SinglelyLinkedList *insertAtHead(SinglelyLinkedList *address, int value) {
+  // new node bnani h
+  SinglelyLinkedList *new_node = new SinglelyLinkedList(value);
+
+  // purne head ke addresss ko nay node me lagana h
+  new_node->next_node_add = address;
+
+  // return the new node;
+  return new_node;
+}
+
+SinglelyLinkedList *insertAtPOSTION(SinglelyLinkedList *address, int pos, int value) {
+  // postion 0 se km h toh address return
+  if (pos < 0) {
+    return address;
+  }
+
+  SinglelyLinkedList *new_node = new SinglelyLinkedList(value);
+
+  if (pos == 0) { // insert at head
+    new_node->next_node_add = address;
+    return new_node;
+  }
+
+  // move to right before pos
+  SinglelyLinkedList *temp = address;
+
+  for (int i = 0; i < pos - 1 && temp != nullptr; i++) {
+    temp = temp->next_node_add;
+  }
+
+  if (temp == nullptr) { // end pr chla gya
+    delete new_node;
+    return address;
+  }
+
+  // postion ke phle ka index mil gya
+  new_node->next_node_add = temp->next_node_add;
+  temp->next_node_add = new_node;
+
+  return address;
+}
+
+SinglelyLinkedList *insertAtTailUsingTail(SinglelyLinkedList *tail, int value) {
+  SinglelyLinkedList *new_node = new SinglelyLinkedList(value);
+
+  // Empty list: new node is both head and tail initially
+  if (tail == nullptr) {
+    return new_node;
+  }
+
+  tail->next_node_add = new_node;
+  return new_node;
+}
+
+int main() {
+  SinglelyLinkedList *head = new SinglelyLinkedList(10);
+  SinglelyLinkedList *b = new SinglelyLinkedList(20);
+  SinglelyLinkedList *tail = new SinglelyLinkedList(30);
+
+  head->next_node_add = b;
+  b->next_node_add = tail;
+
+  head = insertAtHead(head, 5);
+  tail = insertAtTailUsingTail(tail, 40);
+  head = insertAtPOSTION(head, 2, 15);
+
+  printTheLinkedlist(head);
 
   return 0;
 }
-
