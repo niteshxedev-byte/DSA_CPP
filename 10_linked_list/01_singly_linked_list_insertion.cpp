@@ -1,94 +1,112 @@
 #include <bits/stdc++.h>
+#include <cstddef>
+#include <iostream>
+#include <ratio>
 
 using namespace std;
 
-class SinglelyLinkedList {
+// ! sigle linked list
+
+class node {
 public:
   int data;
-  SinglelyLinkedList *next_node_add;
-
-  SinglelyLinkedList(int data) {
+  node *next;
+  node(int data) {
     this->data = data;
-    this->next_node_add = nullptr;
+    this->next = nullptr;
   }
 };
 
-void printTheLinkedlist(SinglelyLinkedList *address) {
-  while (address != nullptr) {
-    cout << address->data << " -> ";
-    address = address->next_node_add;
+class printLIST {
+public:
+  void printTheLinkedlist(node *address) {
+    while (address != nullptr) {
+      cout << address->data << " -> ";
+      address = address->next;
+    }
+    cout << "nullptr" << endl;
   }
-  cout << "nullptr" << endl;
-}
+};
 
-SinglelyLinkedList *insertAtHead(SinglelyLinkedList *address, int value) {
-  // new node bnani h
-  SinglelyLinkedList *new_node = new SinglelyLinkedList(value);
+class insertion {
+public:
+  node *insertAtHead(node *head, int value) {
+    // make new node ->
+    node *new_node = new node(value);
+    // fixing the addresses ,
+    new_node->next = head;
 
-  // purne head ke addresss ko nay node me lagana h
-  new_node->next_node_add = address;
-
-  // return the new node;
-  return new_node;
-}
-
-SinglelyLinkedList *insertAtPOSTION(SinglelyLinkedList *address, int pos, int value) {
-  // postion 0 se km h toh address return
-  if (pos < 0) {
-    return address;
-  }
-
-  SinglelyLinkedList *new_node = new SinglelyLinkedList(value);
-
-  if (pos == 0) { // insert at head
-    new_node->next_node_add = address;
+    // return the newnode
     return new_node;
   }
 
-  // move to right before pos
-  SinglelyLinkedList *temp = address;
+  node *insertAtTail(node *tial, int value) {
+    node *new_node = new node(value);
+    if (tial == nullptr) {
+      return new_node;
+    }
 
-  for (int i = 0; i < pos - 1 && temp != nullptr; i++) {
-    temp = temp->next_node_add;
-  }
+    // fixing the addresses ,
+    tial->next = new_node;
 
-  if (temp == nullptr) { // end pr chla gya
-    delete new_node;
-    return address;
-  }
-
-  // postion ke phle ka index mil gya
-  new_node->next_node_add = temp->next_node_add;
-  temp->next_node_add = new_node;
-
-  return address;
-}
-
-SinglelyLinkedList *insertAtTailUsingTail(SinglelyLinkedList *tail, int value) {
-  SinglelyLinkedList *new_node = new SinglelyLinkedList(value);
-
-  // Empty list: new node is both head and tail initially
-  if (tail == nullptr) {
     return new_node;
   }
 
-  tail->next_node_add = new_node;
-  return new_node;
-}
+  node *insertAtPosition(node *head, int position, int value) {
+    if (position < 0) {
+      return head;
+    }
+
+    // insert at head pos == 0
+    node *new_node = new node(value);
+
+    if (position == 0) {
+      new_node->next = head;
+      return new_node;
+    }
+
+    node *temp = head;
+
+    for (int i = 0; i < position - 1 && temp != nullptr; i++) {
+      temp = temp->next;
+    }
+
+    // out of bound postion hain
+    if (temp == nullptr) {
+      delete new_node;
+      return head;
+    }
+
+    new_node->next = temp->next;
+    temp->next = new_node;
+
+    return head;
+  }
+};
 
 int main() {
-  SinglelyLinkedList *head = new SinglelyLinkedList(10);
-  SinglelyLinkedList *b = new SinglelyLinkedList(20);
-  SinglelyLinkedList *tail = new SinglelyLinkedList(30);
+  printLIST print;
+  insertion insert;
 
-  head->next_node_add = b;
-  b->next_node_add = tail;
+  node *head = new node(10);
+  node *b = new node(20);
+  node *c = new node(30);
+  node *d = new node(40);
+  node *e = new node(50);
+  node *tail = new node(60);
 
-  head = insertAtHead(head, 5);
-  tail = insertAtTailUsingTail(tail, 40);
-  head = insertAtPOSTION(head, 2, 15);
+  // Connect all nodes in sequence
+  head->next = b;
+  b->next = c;
+  c->next = d;
+  d->next = e;
+  e->next = tail;
 
-  printTheLinkedlist(head);
+  head = insert.insertAtHead(head, 5);
+  tail = insert.insertAtTail(tail, 70);
+  head = insert.insertAtPosition(head, 2, 15);
+
+  print.printTheLinkedlist(head);
 
   return 0;
 }

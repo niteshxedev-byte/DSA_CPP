@@ -131,10 +131,11 @@ dsa_cpp/
 │   └── comments_guide.txt             # Visual comments guide (// !, // ?, // *, // TODO, // NOTE)
 │
 ├── 10_linked_list/
-│   ├── 01_singly_linked_list_insertion.cpp # SinglelyLinkedList class, insertAtHead, insertAtPOSTION, insertAtTailUsingTail
-│   ├── 02_linear_search_in_linked_list.cpp # searchinLinkedlist in SinglelyLinkedList
-│   ├── 03_reverse_printing_linked_list.cpp # revprintlistfrec (recursive) and revprintlist (vector)
-│   └── 04_length_of_linked_list.cpp        # lengthTheLinkedlist counting nodes
+│   ├── 01_singly_linked_list_insertion.cpp # node, printLIST, insertion (head, tail, position)
+│   ├── 02_linear_search_in_linked_list.cpp # searchinList (loopLinearSearching & searchingREC)
+│   ├── 03_reverse_printing_linked_list.cpp # printLIST (revrsePrintlinkedlistREC & revrsePrintlinkedlist)
+│   ├── 04_length_of_linked_list.cpp        # length (lengthLL & lengthLLRECRUSSVIE)
+│   └── 05_deletion_in_linked_list.cpp      # del_ete (removeHead, removeTail, removePostion)
 │
 ├── leetcode/
 │   ├── arrays/
@@ -252,10 +253,11 @@ Use this lookup table to quickly locate any file and understand what it covers:
 | **09 OOP** | `09_oops/07_inheritance_basics.cpp` | Single & hierarchical inheritance, constructor chaining `: Vehical(...)`, method override |
 | **09 OOP** | `09_oops/08_multilevel_inheritance.cpp` | Multilevel inheritance (`Vechical` $\to$ `Car` $\to$ `SportsCar`), `protected` access, `friend` |
 | **09 OOP** | `09_oops/comments_guide.txt` | Better Comments cheat sheet for standardized code documentation |
-| **10 Linked List** | `10_linked_list/01_singly_linked_list_insertion.cpp` | `SinglelyLinkedList` class, `insertAtHead`, `insertAtPOSTION`, `insertAtTailUsingTail`, `printTheLinkedlist` |
-| **10 Linked List** | `10_linked_list/02_linear_search_in_linked_list.cpp` | `searchinLinkedlist` traversing `SinglelyLinkedList` nodes |
-| **10 Linked List** | `10_linked_list/03_reverse_printing_linked_list.cpp` | `revprintlistfrec` (recursive) and `revprintlist` (vector) reverse printing |
-| **10 Linked List** | `10_linked_list/04_length_of_linked_list.cpp` | `lengthTheLinkedlist` counting total nodes in \(O(N)\) |
+| **10 Linked List** | `10_linked_list/01_singly_linked_list_insertion.cpp` | `node`, `printLIST`, `insertion` (`insertAtHead`, `insertAtTail`, `insertAtPosition`) |
+| **10 Linked List** | `10_linked_list/02_linear_search_in_linked_list.cpp` | `searchinList` (`loopLinearSearching` & `searchingREC`) on `node` |
+| **10 Linked List** | `10_linked_list/03_reverse_printing_linked_list.cpp` | `printLIST` (`revrsePrintlinkedlistREC` & `revrsePrintlinkedlist`) |
+| **10 Linked List** | `10_linked_list/04_length_of_linked_list.cpp` | `length` (`lengthLL` & `lengthLLRECRUSSVIE`) counting nodes |
+| **10 Linked List** | `10_linked_list/05_deletion_in_linked_list.cpp` | `del_ete` (`removeHead`, `removeTail`, `removePostion`) |
 | **LeetCode** | `leetcode/arrays/lc_0033_search_in_rotated_sorted_array.cpp` | LC 33: Search in Rotated Sorted Array ($O(\log N)$) |
 | **LeetCode** | `leetcode/arrays/lc_0034_find_first_and_last_position_of_element_in_sorted_array.cpp` | LC 34: Find First and Last Position in Sorted Array ($O(\log N)$) |
 | **LeetCode** | `leetcode/arrays/lc_0048_rotate_image.cpp` | LC 48: Rotate Image 90° clockwise in-place ($O(N^2)$) |
@@ -457,11 +459,12 @@ Core Object-Oriented Programming pillars, design patterns, and C++ language mech
     - `// NOTE` Key architectural observations
 
 ### 10. Linked List (`10_linked_list/`)
-Dynamic pointer-based linear data structures using heap allocation:
-- **`01_singly_linked_list_insertion.cpp`**: `SinglelyLinkedList` node class (`data`, `next_node_add`), `insertAtHead`, `insertAtPOSTION`, `insertAtTailUsingTail`, and `printTheLinkedlist`.
-- **`02_linear_search_in_linked_list.cpp`**: `searchinLinkedlist` scanning `SinglelyLinkedList` nodes sequentially in \(O(N)\) time.
-- **`03_reverse_printing_linked_list.cpp`**: `revprintlistfrec` (recursive) and `revprintlist` (iterative `vector` stack) printing `SinglelyLinkedList` in reverse.
-- **`04_length_of_linked_list.cpp`**: `lengthTheLinkedlist` counting nodes iteratively in \(O(N)\) time.
+Dynamic pointer-based linear data structures organized with modular OOP helper classes (`node`, `printLIST`, `insertion`, `searchinList`, `length`, `del_ete`):
+- **`01_singly_linked_list_insertion.cpp`**: `node` (`data`, `next`), `printLIST::printTheLinkedlist`, and `insertion` (`insertAtHead`, `insertAtTail`, `insertAtPosition`).
+- **`02_linear_search_in_linked_list.cpp`**: `searchinList` with `loopLinearSearching` (iterative) and `searchingREC` (recursive) in \(O(N)\) time.
+- **`03_reverse_printing_linked_list.cpp`**: `printLIST` with `revrsePrintlinkedlistREC` (recursive) and `revrsePrintlinkedlist` (iterative `vector` stack).
+- **`04_length_of_linked_list.cpp`**: `length` with `lengthLL` (iterative) and `lengthLLRECRUSSVIE` (recursive) in \(O(N)\) time.
+- **`05_deletion_in_linked_list.cpp`**: `del_ete` with `removeHead`, `removeTail`, and `removePostion`.
 
 ### 11. LeetCode Practice (`leetcode/arrays/`, `leetcode/strings/`)
 Dedicated competitive programming problem solutions, organized cleanly and numbered by question:

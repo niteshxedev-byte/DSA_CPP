@@ -1,56 +1,68 @@
 #include <bits/stdc++.h>
+#include <cstddef>
+#include <iostream>
 
 using namespace std;
 
-class SinglelyLinkedList {
+class node {
 public:
   int data;
-  SinglelyLinkedList *next_node_add;
-
-  SinglelyLinkedList(int data) {
+  node *next;
+  node(int data) {
     this->data = data;
-    this->next_node_add = nullptr;
+    this->next = nullptr;
   }
 };
 
-void revprintlistfrec(SinglelyLinkedList *address) {
-  if (address == nullptr) {
-    return;
-  }
-  revprintlistfrec(address->next_node_add);
+class printLIST {
+public:
+  void revrsePrintlinkedlistREC(node *address) {
+    if (address == nullptr) {
+      return;
+    }
+    revrsePrintlinkedlistREC(address->next);
 
-  cout << address->data << endl;
-}
-
-void revprintlist(SinglelyLinkedList *address) {
-  vector<SinglelyLinkedList *> temp;
-
-  while (address != nullptr) {
-    temp.push_back(address);
-    address = address->next_node_add;
+    cout << address->data << " -> ";
   }
 
-  int n = temp.size();
+  void revrsePrintlinkedlist(node *address) {
+    vector<node *> temp;
+    while (address != nullptr) {
+      temp.push_back(address);
+      address = address->next;
+    }
+    int n = temp.size();
 
-  for (int i = n - 1; i >= 0; i--) {
-    cout << temp[i]->data << " ";
+    for (int i = n - 1; i >= 0; i--) {
+      cout << temp[i]->data << " -> ";
+    }
+
+    cout << "nullptr" << endl;
   }
-  cout << endl;
-}
+};
 
 int main() {
-  SinglelyLinkedList *head = new SinglelyLinkedList(10);
-  SinglelyLinkedList *b = new SinglelyLinkedList(20);
-  SinglelyLinkedList *tail = new SinglelyLinkedList(30);
+  printLIST print;
 
-  head->next_node_add = b;
-  b->next_node_add = tail;
+  node *head = new node(10);
+  node *b = new node(20);
+  node *c = new node(30);
+  node *d = new node(40);
+  node *e = new node(50);
+  node *tail = new node(60);
 
-  cout << "Reverse print (recursive):" << endl;
-  revprintlistfrec(head);
+  head->next = b;
+  b->next = c;
+  c->next = d;
+  d->next = e;
+  e->next = tail;
 
-  cout << "Reverse print (iterative vector): ";
-  revprintlist(head);
+  cout << "Reverse print (recursive): ";
+  print.revrsePrintlinkedlistREC(head);
+  cout << "nullptr" << endl;
+
+  cout << "Reverse print (vector):    ";
+  print.revrsePrintlinkedlist(head);
 
   return 0;
 }
