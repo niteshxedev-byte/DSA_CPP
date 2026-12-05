@@ -8,8 +8,8 @@
       "args": [],
       "stopAtEntry": false,
       "externalConsole": false,
-      "cwd": "${workspaceFolder}",
-      "program": "${fileDirname}/build/Debug/outDebug",
+      "cwd": "/home/niteshxe.dev/Desktop/dsa_cpp/07_sorting",
+      "program": "/home/niteshxe.dev/Desktop/dsa_cpp/07_sorting/build/Debug/outDebug",
       "MIMode": "gdb",
       "miDebuggerPath": "gdb",
       "setupCommands": [

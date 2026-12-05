@@ -21,21 +21,21 @@ void printTheLinkedlist(node* address) {
     cout << "NULL" << endl;
 }
 
-node* reverseSinglyLL(node* head){
-       node* temp = head ;
-       node* prev = nullptr;
+// Reverses the singly linked list and returns the new head
+node* reverseSinglyLL(node* head) {
+    node* prev = nullptr;
+    node* curr = head;
+    node* nextNode = nullptr;
 
-       while(temp!=nullptr){
-        node* fount = temp->next;
-        temp->next = prev;
-         prev = temp ;
-         temp = fount;
-       }
-       
-       return prev;
+    while (curr != nullptr) {
+        nextNode = curr->next; // 1. Save the next node
+        curr->next = prev;     // 2. Reverse the current node's pointer
+        prev = curr;           // 3. Move prev one step forward
+        curr = nextNode;       // 4. Move curr one step forward
+    }
+
+    return prev; // prev is now the new head
 }
-
-
 
 int main() {
     node* head = new node(5);
@@ -60,10 +60,9 @@ int main() {
     h->next = tail;
 
     printTheLinkedlist(head);
-
-  head =  reverseSinglyLL(head);
-cout<<endl;
-   printTheLinkedlist(head);
+    head = reverseSinglyLL(head);
+    cout << endl;
+    printTheLinkedlist(head);
 
     return 0;
 }
