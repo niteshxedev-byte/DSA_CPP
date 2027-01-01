@@ -26,8 +26,8 @@ void CarFactory::carHorn() {
 
 int main() {
 
-  CarFactory toyotaFortuner; // craete an obeect of car
-  CarFactory toyotaHilux;    // craete an obeect of car
+  CarFactory toyota;      // craete an obeect of car
+  CarFactory toyotaHilux; // craete an obeect of car
 
   //? access attribute and set values
 
