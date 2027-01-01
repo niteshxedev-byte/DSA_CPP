@@ -59,9 +59,12 @@
       max-width: 1080px;
       margin: 0 auto;
       padding: 28px 20px 64px;
+
+
     }
 
     .topbar {
+      
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
@@ -596,7 +599,7 @@
         <span class="module-count">Click to preview / expand</span>
       </summary>
       <div class="pdf-embed-wrap">
-        <div class="pdf-actions" style="margin-bottom: 10px;">
+        <div class="pdf-actions" style="margin-bottom: 10px; ">
           <a class="pdf-link-btn" href="dsa_patterns_650.pdf" target="_blank" rel="noopener noreferrer">Open in New Tab</a>
           <a class="pdf-link-btn secondary" href="dsa_patterns_650.pdf" download="dsa_patterns_650.pdf">Download PDF</a>
           <a class="pdf-link-btn secondary" href="dsa_patterns_650.html">Open Interactive HTML Sheet</a>
@@ -930,6 +933,7 @@
         svg.setAttribute("viewBox", "0 0 16 16");
         svg.setAttribute("aria-hidden", "true");
         svg.classList.add("tick-svg");
+
 
         const path = document.createElementNS(svgNS, "path");
         path.setAttribute("d", "M3.2 8.4 L6.5 11.7 L12.8 4.5");
