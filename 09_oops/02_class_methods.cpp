@@ -30,9 +30,16 @@ int main() {
   CarFactory toyotaHilux; // craete an obeect of car
   CarFactory toyotaFortuner;
 
-      //? access attribute and set values
+  //? access attribute and set values
+  CarFactory Tata;
+  Tata.carName = "TATA CAR";
+  Tata.carHorn();
+  Tata.companyName = "TATA COMPANY";
+  Tata.countryOfOrigin = "India";
+  Tata.numberOfCars = 100;
+  Tata.distanceMeter = 100000;
 
-      toyotaFortuner.carName = "fortuner";
+  toyotaFortuner.carName = "fortuner";
   toyotaFortuner.companyName = "toyota";
   toyotaFortuner.countryOfOrigin = "japan";
   toyotaFortuner.numberOfCars = 500;
