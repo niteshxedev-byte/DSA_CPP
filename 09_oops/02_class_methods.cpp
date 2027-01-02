@@ -28,10 +28,11 @@ int main() {
 
   CarFactory toyota;      // craete an obeect of car
   CarFactory toyotaHilux; // craete an obeect of car
+  CarFactory toyotaFortuner;
 
-  //? access attribute and set values
+      //? access attribute and set values
 
-  toyotaFortuner.carName = "fortuner";
+      toyotaFortuner.carName = "fortuner";
   toyotaFortuner.companyName = "toyota";
   toyotaFortuner.countryOfOrigin = "japan";
   toyotaFortuner.numberOfCars = 500;

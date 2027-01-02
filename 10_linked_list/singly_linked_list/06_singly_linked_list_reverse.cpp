@@ -4,11 +4,14 @@ using namespace std;
 class node {
 public:
   int data;
+  
+  
   node *next;
 
   node(int data) {
     this->data = data;
     this->next = nullptr;
+    
   }
 };
 
@@ -17,6 +20,8 @@ void printTheLinkedlist(node *address) {
   while (temp != nullptr) {
     cout << temp->data << " -> ";
     temp = temp->next;
+    temp
+    
   }
   cout << "NULL" << endl;
 }
